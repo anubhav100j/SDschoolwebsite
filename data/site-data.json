@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "source": "https://sdcpschool.in",
+    "version": "1.0.0",
+    "lastUpdated": "2026-12-23"
+  },
+  "profile": {
+    "name": "S.D. City Public School",
+    "shortName": "SDCPS",
+    "motto": "In the journey to excellence, our prime motto is to go from Good to Great.",
+    "affiliationNo": "1630882",
+    "affiliationValidTill": "2030",
+    "schoolCode": "20858",
+    "phone": "+91 62397 45592",
+    "email": "sdcity_school@hotmail.com",
+    "address": "Chintpurni Road, Adamwal, Distt. Hoshiarpur, Punjab – 146001",
+    "admissionSession": "2027–28",
+    "admissionsOpen": true,
+    "principalName": "Ms. Anita Saini",
+    "principalQualification": "M.A., M.Ed.",
+    "specialEducator": "Ms. Maneet Kaur (Special B.Ed., LD)",
+    "counsellor": "Ms. Amna Kumari (B.A., B.Ed.)",
+    "stats": {
+      "sabhaYears": "135+",
+      "campusKanals": "135",
+      "campusAreaSqm": "54,683.14",
+      "totalTeachers": "95",
+      "pgt": "13",
+      "tgt": "31",
+      "prt": "35",
+      "teacherRatio": "1:28",
+      "classrooms": "75",
+      "labs": "7",
+      "classXResult2023": "93.38%",
+      "classXIIResult2023": "90.41%"
+    },
+    "bank": {
+      "accountName": "SD CITY PUBLIC SCHOOL",
+      "bankName": "AXIS BANK",
+      "accountNo": "913010020296117",
+      "ifsc": "UTIB0002122"
+    }
+  },
+  "notices": [
+    {
+      "id": "NTC-2026-01",
+      "title": "Admissions Open for Academic Session 2027–28 (Pre-Nursery to Class XII)",
+      "category": "Urgent",
+      "wing": "All Wings",
+      "date": "2026-12-18",
+      "summary": "Registration and campus walkthrough appointments are now open at the Adamwal campus office between 8:30 AM and 1:30 PM on weekdays.",
+      "pdfUrl": "",
+      "pinned": true,
+      "published": true
+    },
+    {
+      "id": "NTC-2026-02",
+      "title": "Winter Vacation & Office Working Hours Circular",
+      "category": "Holiday",
+      "wing": "All Wings",
+      "date": "2026-12-15",
+      "summary": "Regular classes observe winter break as per the annual academic calendar. The administrative and fee desk remains open Monday to Saturday morning.",
+      "pdfUrl": "https://sdcpschool.in/certi/Academic%20Calender.pdf",
+      "pinned": true,
+      "published": true
+    },
+    {
+      "id": "NTC-2026-03",
+      "title": "Parent-Teacher Dialogue & Personality Development Workshop",
+      "category": "Event",
+      "wing": "Middle & Senior",
+      "date": "2026-12-09",
+      "summary": "Faculty advisors will share mid-session academic progress, lab readiness, and student wellbeing notes with parents in the school quadrangle.",
+      "pdfUrl": "",
+      "pinned": false,
+      "published": true
+    },
+    {
+      "id": "NTC-2026-04",
+      "title": "Updated Annual Fee Structure & Mandatory CBSE Public Disclosure",
+      "category": "Circular",
+      "wing": "All Wings",
+      "date": "2026-11-28",
+      "summary": "Parents may review the session fee schedule, SMC/PTA lists, and latest safety certificates under the CBSE Corner.",
+      "pdfUrl": "https://sdcpschool.in/certi/fee%20structer.pdf",
+      "pinned": false,
+      "published": true
+    }
+  ],
+  "exams": [
+    {
+      "id": "EXM-2027-01",
+      "title": "Pre-Board Examination I — Class X & Class XII",
+      "grades": "Grades X & XII",
+      "startDate": "2027-01-11",
+      "status": "Schedule Live",
+      "notes": "Morning session reporting at 8:15 AM. Carry school ID card and permitted geometry instruments.",
+      "pdfUrl": "",
+      "published": true
+    },
+    {
+      "id": "EXM-2027-02",
+      "title": "CBSE Practical Assessments (Science & Computer Labs)",
+      "grades": "Grade XII",
+      "startDate": "2027-01-25",
+      "status": "Upcoming",
+      "notes": "Batch-wise lab timings for Physics, Chemistry, Biology, and Computing will be shared by respective PGT mentors.",
+      "pdfUrl": "",
+      "published": true
+    },
+    {
+      "id": "EXM-2027-03",
+      "title": "Annual Terminal Examination — Foundational to Grade IX",
+      "grades": "Pre-Nursery – IX & XI",
+      "startDate": "2027-02-22",
+      "status": "Upcoming",
+      "notes": "Detailed subject-wise date sheet and syllabus revision schedule will be released by the Exam Controller.",
+      "pdfUrl": "",
+      "published": true
+    }
+  ],
+  "sports": [
+    "Races", "Chess", "Kho-Kho", "Yoga", "Judo",
+    "Football / Volleyball", "Cricket", "Carom", "Kabaddi"
+  ],
+  "disclosures": [
+    { "label": "Affiliation / Extension Letter (Till 2030)", "url": "http://sdcpschool.in/certi/Affiliation%20Letter.pdf" },
+    { "label": "Society / Trust Registration", "url": "http://sdcpschool.in/certi/Society%20Registration.pdf" },
+    { "label": "State Govt. NOC Certificate", "url": "http://sdcpschool.in/certi/NOC.pdf" },
+    { "label": "RTE Recognition Certificate", "url": "http://sdcpschool.in/certi/RTE.pdf" },
+    { "label": "Building Safety Certificate", "url": "https://sdcpschool.in/certi/Building%20Safety%20Certificate.pdf" },
+    { "label": "Fire Safety Certificate", "url": "http://sdcpschool.in/certi/Fire%20Safety.pdf" },
+    { "label": "Water, Health & Sanitation Certificate", "url": "http://sdcpschool.in/certi/Sanitation.pdf" },
+    { "label": "Fee Structure PDF", "url": "https://sdcpschool.in/certi/fee%20structer.pdf" },
+    { "label": "Annual Academic Calendar", "url": "https://sdcpschool.in/certi/Academic%20Calender.pdf" },
+    { "label": "SMC & PTA Member List", "url": "https://sdcpschool.in/certi/PTA%20and%20List%20of%20members%20of%20SMC.pdf" },
+    { "label": "Last Three-Year Board Results", "url": "https://sdcpschool.in/certi/Result%20of%20Last%20three%20years.pdf" }
+  ]
+}

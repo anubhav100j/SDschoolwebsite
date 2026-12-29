@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 742" width="1120" height="742" role="img" aria-label="S.D. City Public School Color Palette Schema — Heritage Oxblood, Alabaster and Brushed Bronze">
+  <defs>
+    <style>
+      .bg { fill: #F5F2EE; }
+      .title { font-family: Georgia, 'Times New Roman', serif; font-size: 38px; font-weight: 700; fill: #7A1F24; letter-spacing: 0.02em; }
+      .title-sub { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; fill: #5A514E; letter-spacing: 0.14em; text-transform: uppercase; }
+      .meta-kicker { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600; fill: #A67C52; letter-spacing: 0.16em; text-transform: uppercase; }
+      .meta-title { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 30px; font-weight: 700; fill: #1E1918; }
+      .meta-note { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 400; fill: #5A514E; }
+      .row-label { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; fill: #1E1918; }
+      .row-desc { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 400; fill: #5A514E; }
+      .swatch-name { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600; fill: #1E1918; }
+      .swatch-hex { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 500; fill: #5A514E; }
+      .ratio-label { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600; fill: #1E1918; letter-spacing: 0.08em; text-transform: uppercase; }
+      .ratio-text { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+      .divider { stroke: #E2DBD4; stroke-width: 1; }
+      .light-border { stroke: #D8CFC7; stroke-width: 1.25; }
+    </style>
+  </defs>
+
+  <!-- Outer soft canvas -->
+  <rect class="bg" width="1120" height="742" rx="16" />
+
+  <!-- Top Header Brand Bar -->
+  <g transform="translate(64, 52)">
+    <text class="title" x="0" y="34">S.D. CITY</text>
+    <text class="title-sub" x="2" y="58">Public School · Hoshiarpur · Est. 1890</text>
+    <line x1="0" y1="76" x2="992" y2="76" class="divider" />
+  </g>
+
+  <!-- Row 1: Dominant Color(s) -->
+  <g transform="translate(64, 162)">
+    <text class="row-label" x="0" y="32">Dominant Color(s)</text>
+    <text class="row-desc" x="0" y="56">Logo, primary CTAs &amp;</text>
+    <text class="row-desc" x="0" y="74">primary light canvas</text>
+
+    <!-- Swatch: Heritage Oxblood -->
+    <g transform="translate(245, 0)">
+      <rect width="98" height="98" rx="6" fill="#7A1F24" />
+      <text class="swatch-name" x="0" y="118">Heritage Oxblood</text>
+      <text class="swatch-hex" x="0" y="135">#7A1F24</text>
+    </g>
+
+    <!-- Swatch: Pure White -->
+    <g transform="translate(373, 0)">
+      <rect width="98" height="98" rx="6" fill="#FFFFFF" class="light-border" />
+      <text class="swatch-name" x="0" y="118">Pure White</text>
+      <text class="swatch-hex" x="0" y="135">#FFFFFF</text>
+    </g>
+
+    <!-- Swatch: Warm Alabaster -->
+    <g transform="translate(501, 0)">
+      <rect width="98" height="98" rx="6" fill="#FCFBF9" class="light-border" />
+      <text class="swatch-name" x="0" y="118">Warm Alabaster</text>
+      <text class="swatch-hex" x="0" y="135">#FCFBF9</text>
+    </g>
+  </g>
+
+  <!-- Row 2: Secondary Colors -->
+  <g transform="translate(64, 322)">
+    <text class="row-label" x="0" y="32">Secondary Colors</text>
+    <text class="row-desc" x="0" y="56">Hover states, fine rules,</text>
+    <text class="row-desc" x="0" y="74">crest &amp; subtle washes</text>
+
+    <!-- Swatch: Deep Claret -->
+    <g transform="translate(245, 0)">
+      <rect width="98" height="98" rx="6" fill="#521317" />
+      <text class="swatch-name" x="0" y="118">Deep Claret</text>
+      <text class="swatch-hex" x="0" y="135">#521317</text>
+    </g>
+
+    <!-- Swatch: Brushed Bronze -->
+    <g transform="translate(373, 0)">
+      <rect width="98" height="98" rx="6" fill="#A67C52" />
+      <text class="swatch-name" x="0" y="118">Brushed Bronze</text>
+      <text class="swatch-hex" x="0" y="135">#A67C52</text>
+    </g>
+
+    <!-- Swatch: Oxblood Mist -->
+    <g transform="translate(501, 0)">
+      <rect width="98" height="98" rx="6" fill="#F5ECEC" class="light-border" />
+      <text class="swatch-name" x="0" y="118">Oxblood Mist</text>
+      <text class="swatch-hex" x="0" y="135">#F5ECEC</text>
+    </g>
+  </g>
+
+  <!-- Row 3: Neutral Colors -->
+  <g transform="translate(64, 482)">
+    <text class="row-label" x="0" y="32">Neutral Colors</text>
+    <text class="row-desc" x="0" y="56">Typography, alternating</text>
+    <text class="row-desc" x="0" y="74">bands &amp; hairline rules</text>
+
+    <!-- Swatch: Espresso Charcoal -->
+    <g transform="translate(245, 0)">
+      <rect width="98" height="98" rx="6" fill="#1E1918" />
+      <text class="swatch-name" x="0" y="118">Espresso Ink</text>
+      <text class="swatch-hex" x="0" y="135">#1E1918</text>
+    </g>
+
+    <!-- Swatch: Warm Slate -->
+    <g transform="translate(373, 0)">
+      <rect width="98" height="98" rx="6" fill="#5A514E" />
+      <text class="swatch-name" x="0" y="118">Warm Slate</text>
+      <text class="swatch-hex" x="0" y="135">#5A514E</text>
+    </g>
+
+    <!-- Swatch: Soft Linen -->
+    <g transform="translate(501, 0)">
+      <rect width="98" height="98" rx="6" fill="#F3EFEA" class="light-border" />
+      <text class="swatch-name" x="0" y="118">Soft Linen</text>
+      <text class="swatch-hex" x="0" y="135">#F3EFEA</text>
+    </g>
+  </g>
+
+  <!-- Bottom 60 / 30 / 10 Proportion Guide -->
+  <g transform="translate(64, 652)">
+    <text class="ratio-label" x="0" y="0">Recommended Balance · 60 / 30 / 10 Rule</text>
+    <g transform="translate(0, 14)">
+      <!-- 62% Light Grounds -->
+      <rect x="0" y="0" width="615" height="32" rx="4" fill="#FFFFFF" class="light-border" />
+      <text class="ratio-text" x="14" y="20" fill="#1E1918">60%+ White &amp; Warm Alabaster / Soft Linen</text>
+      <!-- 28% Ink & Structural Neutrals -->
+      <rect x="621" y="0" width="272" height="32" rx="4" fill="#1E1918" />
+      <text class="ratio-text" x="635" y="20" fill="#FCFBF9">25–30% Charcoal Ink &amp; Rules</text>
+      <!-- 7% Oxblood -->
+      <rect x="899" y="0" width="68" height="32" rx="4" fill="#7A1F24" />
+      <text class="ratio-text" x="912" y="20" fill="#FFFFFF">~8%</text>
+      <!-- 3% Bronze -->
+      <rect x="973" y="0" width="19" height="32" rx="4" fill="#A67C52" />
+    </g>
+  </g>
+
+  <!-- Right-side Title Column -->
+  <g transform="translate(744, 232)">
+    <line x1="-36" y1="-54" x2="-36" y2="338" class="divider" />
+    <text class="meta-kicker" x="0" y="16">Website Design System</text>
+    <text class="meta-title" x="0" y="60">Color Palette</text>
+    <text class="meta-title" x="0" y="96">Schema</text>
+    <text class="meta-note" x="0" y="138">Light Mode Only — Heritage</text>
+    <text class="meta-note" x="0" y="158">Oxblood &amp; Alabaster paired</text>
+    <text class="meta-note" x="0" y="178">with Brushed Bronze accents.</text>
+    <text class="row-desc" x="0" y="232">Refined from the campus</text>
+    <text class="row-desc" x="0" y="250">facade &amp; maroon signboard</text>
+    <text class="row-desc" x="0" y="268">for a timeless collegiate feel.</text>
+  </g>
+</svg>

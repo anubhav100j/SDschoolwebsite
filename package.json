@@ -1,0 +1,15 @@
+{
+  "name": "sd-city-public-school-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academic Heritage Editorial website and dynamic Admin Studio CMS for S.D. City Public School, Hoshiarpur.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "serve": "npx --yes serve -l 4173 ."
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

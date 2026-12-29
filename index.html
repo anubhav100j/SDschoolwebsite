@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.D. City Public School, Hoshiarpur — CBSE Senior Secondary</title>
+  <meta name="description" content="S.D. City Public School, Chintpurni Road, Adamwal, Hoshiarpur. Rooted in the 1890 legacy of Shri Sanatan Dharam Sabha, offering CBSE Senior Secondary education across 135 kanals." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%230F2119'/%3E%3Cpath d='M24 6L38 13V25C38 33.4 31.8 39.4 24 42C16.2 39.4 10 33.4 10 25V13L24 6Z' stroke='%23C8A870' stroke-width='2' fill='none'/%3E%3Cpath d='M24 15V30M18.5 22C18.5 18.8 21 16.5 24 16.5C27 16.5 29.5 18.8 29.5 22' stroke='%23F6F5F1' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Purposeful typefaces: Newsreader (display/editorial), Inter (UI/body) & Barlow Semi Condensed (intro signboard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var forceIntro = params.get('intro') === '1';
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || (!forceIntro && window.sessionStorage.getItem('sdcps-intro-seen') === '1')) {
+          document.documentElement.classList.add('intro-skipped');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- =====================================================================
+       INTRO PRELOADER — Centered School Entrance Drafting Animation
+       Reference: docs/assets/school-building-reference.jpg
+       ===================================================================== -->
+  <div class="intro-preloader" id="introPreloader" aria-hidden="false">
+    <div class="entrance-sheet" data-part="sheet">
+      <svg class="intro-entrance-svg" id="introEntranceSvg" width="720" height="404" viewBox="0 0 720 404" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="sdcps-entrance-art-title sdcps-entrance-art-desc">
+        <title id="sdcps-entrance-art-title">S.D. City Public School entrance</title>
+        <desc id="sdcps-entrance-art-desc">A centered reconstruction of the photographed school façade. The maroon sign sits above three upper windows and an arched entrance, with white pilasters, brick end bays, and railings along the flat roof.</desc>
+        <defs>
+          <linearGradient id="sdcps-sheet-light" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="var(--drawing-paper)" />
+            <stop offset="1" stop-color="var(--drawing-edge)" />
+          </linearGradient>
+          <pattern id="sdcps-graph-paper" width="18" height="18" patternUnits="userSpaceOnUse" x="0" y="7">
+            <path d="M18 0H0V18" fill="none" stroke="var(--guide)" stroke-width=".55" opacity=".32" />
+          </pattern>
+          <pattern id="sdcps-brick" width="30" height="12" patternUnits="userSpaceOnUse">
+            <path d="M0 .5H30M0 6.5H30M15 0V6M5 6V12M25 6V12" fill="none" stroke="var(--brick-joint)" stroke-width=".55" opacity=".53" />
+          </pattern>
+          <pattern id="sdcps-ruler-ticks" width="24" height="16" patternUnits="userSpaceOnUse" x="197" y="88">
+            <path d="M0 16v-11m6 11v-5m6 5v-8m6 8v-5" fill="none" stroke="var(--draft-ink)" stroke-width=".8" />
+          </pattern>
+          <pattern id="sdcps-roof-rail" width="7" height="16" patternUnits="userSpaceOnUse">
+            <path d="M3.5 0v16" stroke="var(--facade-ink)" stroke-width=".75" />
+          </pattern>
+          <linearGradient id="sdcps-fascia-ink" x2=".94" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="var(--oxblood)" />
+            <stop offset="1" stop-color="var(--claret)" />
+          </linearGradient>
+          <clipPath id="sdcps-fascia-fill"><rect x="190" y="105" width="0" height="69" data-full-width="340" data-part="fascia-fill" /></clipPath>
+          <clipPath id="sdcps-sign-copy"><rect x="190" y="106" width="340" height="0" data-full-height="67" data-part="sign-copy" /></clipPath>
+          <g id="sdcps-upper-window">
+            <path d="M-3-4h48v45H-3z" fill="var(--projecting-trim)" stroke="none" />
+            <path d="M0 0h42v37H0z" fill="var(--glass)" />
+            <path d="M0 0h42v9H0z" fill="var(--recess)" opacity=".38" stroke="none" />
+            <path d="M0 9h42M10.5 0v37M21 0v37M31.5 0v37" stroke="var(--reflection)" stroke-width="1.4" />
+            <path d="M-3 40h48" />
+          </g>
+          <g id="sdcps-lower-window">
+            <path d="M-3-4h48v47H-3z" fill="var(--projecting-trim)" stroke="none" />
+            <path d="M0 0h42v39H0z" fill="var(--glass)" />
+            <path d="M0 10h42M10.5 0v39M21 0v39M31.5 0v39" stroke="var(--reflection)" stroke-width="1.4" />
+            <path d="M-3 42h48" />
+          </g>
+          <g id="sdcps-left-wing-windows">
+            <use href="#sdcps-upper-window" transform="translate(92 190) scale(.72 1)" />
+            <use href="#sdcps-upper-window" transform="translate(136 190) scale(.55 1)" />
+            <use href="#sdcps-upper-window" transform="translate(166 190) scale(.57 1)" />
+            <use href="#sdcps-lower-window" transform="translate(92 269) scale(.72 1)" />
+            <use href="#sdcps-lower-window" transform="translate(136 269) scale(.55 1)" />
+            <use href="#sdcps-lower-window" transform="translate(166 269) scale(.57 1)" />
+          </g>
+        </defs>
+
+        <rect width="720" height="404" fill="url(#sdcps-sheet-light)" class="entrance-svg-bg" />
+        <rect x="62" y="43" width="596" height="313" fill="url(#sdcps-graph-paper)" opacity=".87" data-part="grid" />
+        <g class="entrance-guides" opacity="0" data-part="guides">
+          <path d="M65 105H655M65 174H655M65 328H655M190 70V347M530 70V347M360 62V347" stroke-dasharray="3 5" />
+          <path d="M183 105h14m-7-7v14m333-7h14m-7-7v14M185 328h10m-5-5v10m335-5h10m-5-5v10" />
+        </g>
+
+        <g fill="none" stroke="var(--facade-ink)" stroke-width="1.1" stroke-linejoin="round">
+          <g data-part="walls" opacity="0">
+            <path d="M82 122h50v12h456v-12h50v199H82Z" fill="var(--plaster)" stroke="none" />
+            <path d="M82 122h50v199H82zM588 122h50v199h-50zM305 243h110v78H305z" fill="var(--brick)" stroke="none" />
+            <path d="M82 122h50v199H82zM588 122h50v199h-50zM305 243h110v78H305z" fill="url(#sdcps-brick)" stroke="none" />
+            <path d="M86 158h42v155H86zM592 158h42v155h-42z" fill="var(--plaster)" stroke="none" />
+            <path d="M132 134h456v18H132zM87 172h128v12H87zM505 172h128v12H505zM87 245h218v10H87zM415 245h218v10H415z" fill="var(--projecting-trim)" stroke="none" />
+            <path d="M214 174h292v13H214z" fill="var(--projecting-trim)" stroke="none" />
+            <path d="M195 174h28v147h-28zM497 174h28v147h-28z" fill="var(--plaster)" stroke="none" />
+            <path d="M213 175h10v145h-10zM497 175h10v145h-10zM315 185h9v57h-9zM396 185h9v57h-9z" fill="var(--projecting-trim)" opacity=".7" stroke="none" />
+            <path d="M325 320v-44q35-34 70 0v44z" fill="var(--recess)" stroke="none" />
+            <path d="M335 319v-43q25-16 50 0v43z" fill="var(--plaster)" stroke="none" />
+            <path d="M347 319v-37h26v37z" fill="var(--glass)" stroke="none" />
+            <path d="M326 320h68l7 5h-82zM319 325h82l6 5h-94z" fill="var(--projecting-trim)" stroke="none" />
+            <path d="M326 320v-43h-7v43zM401 320v-43h-7v43z" fill="var(--brick-edge)" stroke="none" />
+            <path d="M316 278q44-44 88 0l-5 6q-39-39-78 0Z" fill="var(--reflection)" stroke="none" />
+            <path d="M82 106h50v16H82zM132 118h58v16h-58zM530 118h58v16h-58zM588 106h50v16h-50z" fill="url(#sdcps-roof-rail)" stroke="none" />
+          </g>
+          <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="visibility:hidden" data-trace="630,1390" d="M190 134H132V122H82V321H638V122H588V134H530" />
+          <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="visibility:hidden" data-trace="770,1340" d="M82 122v-16h50v28m0-16h58m340 0h58m0 16v-28h50v16M132 134v187m456-187v187" />
+          <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="visibility:hidden" data-trace="810,1510" d="M195 174v147m28-147v147m274 0V174m28 147V174M87 183h108m330 0h108M87 255h108m330 0h108M223 187h274m-274 55h274" />
+          <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="visibility:hidden" data-trace="1040,1580" d="M305 321v-78h110v78M319 320v-42m82 42v-42M316 278q44-44 88 0l-5 6q-39-39-78 0Z" stroke="var(--brick-edge)" />
+          <g data-part="windows" opacity="0" stroke-width="1.05">
+            <use href="#sdcps-left-wing-windows" /><use href="#sdcps-left-wing-windows" transform="translate(720 0) scale(-1 1)" />
+            <use href="#sdcps-upper-window" x="249" y="192" /><use href="#sdcps-upper-window" x="429" y="192" />
+            <use href="#sdcps-upper-window" transform="translate(327 192) scale(1.57 1)" />
+            <use href="#sdcps-lower-window" x="249" y="269" /><use href="#sdcps-lower-window" x="429" y="269" />
+            <path d="M195 191h28m-28 16h28m-28 16h28m-28 16h28m-28 16h28m-28 16h28m-28 16h28m-28 16h28M497 191h28m-28 16h28m-28 16h28m-28 16h28m-28 16h28m-28 16h28m-28 16h28m-28 16h28" opacity=".45" />
+            <path d="M315 189v53m90-53v53M347 319v-37h26v37m-13-37v37M326 320h68m-75 5h82m-88 5h94M72 334h576" />
+          </g>
+        </g>
+
+        <path d="M189 106h342v76H189z" fill="var(--projecting-trim)" opacity="0" data-part="sign-depth" />
+        <path d="M190 105h340v69H190Z" fill="url(#sdcps-fascia-ink)" clip-path="url(#sdcps-fascia-fill)" />
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="visibility:hidden" data-trace="1140,1700" d="M530 105v69H190v-69" fill="none" stroke="var(--draft-ink)" stroke-width="1.2" />
+        <path d="M190 105H190" fill="none" stroke="var(--draft-ink)" stroke-width="1.4" data-part="first-line" />
+        <g clip-path="url(#sdcps-sign-copy)" fill="var(--sign-white)" text-anchor="middle">
+          <text x="360" y="142" class="entrance-name">S.D. City</text>
+          <text x="360" y="164" class="entrance-school">PUBLIC SCHOOL</text>
+        </g>
+
+        <g data-part="ruler" opacity=".36" transform="translate(0 11) rotate(-3 190 105)">
+          <rect x="181" y="83" width="358" height="22" rx="2" fill="var(--ruler-paper)" stroke="var(--draft-ink)" stroke-width=".75" />
+          <path d="M189 87h342" stroke="var(--sign-white)" stroke-width="1" opacity=".8" />
+          <rect x="197" y="89" width="326" height="15" fill="url(#sdcps-ruler-ticks)" />
+          <circle cx="191" cy="93" r="2.35" fill="var(--drawing-paper)" stroke="var(--draft-ink)" stroke-width=".65" />
+          <path d="M186 105h348" stroke="var(--draft-ink)" stroke-width="1" />
+        </g>
+        <g data-part="pencil" opacity="0" transform="translate(190 105)">
+          <path d="M0 0l5 11 22 22 6-6L11 5Z" fill="var(--draft-ink)" />
+          <path d="M0 0l5 11 6-6Z" fill="var(--ruler-paper)" />
+          <path d="M0 0l2 5 3-3Z" fill="var(--claret)" />
+          <path d="M10 9l20 20" stroke="var(--sign-white)" stroke-width=".9" opacity=".7" />
+        </g>
+      </svg>
+    </div>
+    <button type="button" class="intro-skip" id="introSkipBtn">Skip</button>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       NAVIGATION — Transparent over hero, crisp limestone surface on scroll
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="S.D. City Public School Home">
+        <svg class="brand-crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 4L40 12V25C40 34.4 33.1 41.2 24 44C14.9 41.2 8 34.4 8 25V12L24 4Z" stroke="currentColor" stroke-width="1.5" />
+          <path d="M24 9L35 14.5V24.5C35 31.3 30.2 36.4 24 38.7C17.8 36.4 13 31.3 13 24.5V14.5L24 9Z" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+          <path d="M24 15V31M18 22C18 18.6 20.7 16 24 16C27.3 16 30 18.6 30 22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="24" cy="31" r="1.6" fill="currentColor" />
+        </svg>
+        <span class="brand-name">S.D. City Public School</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#heritage" class="nav-link">Heritage</a>
+        <a href="#academics" class="nav-link">Academics</a>
+        <a href="#campus" class="nav-link">Campus</a>
+        <a href="#updates" class="nav-link">Updates</a>
+        <a href="#admissions" class="nav-link">Admissions</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#admissions" class="btn btn--nav">Enquire</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <span class="mobile-drawer-brand">S.D. City Public School</span>
+      <button type="button" class="mobile-close" id="mobileCloseBtn">Close</button>
+    </div>
+    <nav class="mobile-nav-list" aria-label="Mobile navigation">
+      <a href="#heritage" class="mobile-nav-link">Heritage</a>
+      <a href="#academics" class="mobile-nav-link">Academics</a>
+      <a href="#campus" class="mobile-nav-link">Campus</a>
+      <a href="#updates" class="mobile-nav-link">Updates</a>
+      <a href="#admissions" class="mobile-nav-link">Admissions</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <button type="button" class="text-link text-link--light" id="mobileCbseBtn">CBSE Mandatory Disclosure</button>
+      <p class="mobile-drawer-meta">Chintpurni Road, Adamwal, Hoshiarpur</p>
+      <p class="mobile-drawer-meta">+91 62397 45592</p>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- ===================================================================
+         HERO — Full-bleed architectural takeover from y = 0
+         =================================================================== -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/courtyard-pavilion.jpg"
+          alt=""
+          class="hero-img"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <h1 class="hero-title">Rooted in heritage, built for tomorrow.</h1>
+        <p class="hero-lead">
+          CBSE Senior Secondary education across 135 kanals in Hoshiarpur, carrying forward the 1890 legacy of Shri Sanatan Dharam Sabha.
+        </p>
+        <div class="hero-action">
+          <a href="#admissions" class="btn btn--hero" id="heroTourBtn">Request a campus visit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         HERITAGE — Asymmetric architectural monograph with interactive chapters
+         =================================================================== -->
+    <section class="section" id="heritage">
+      <div class="container">
+        <div class="heritage-intro reveal">
+          <h2 class="section-title">A century of quiet stewardship in Hoshiarpur.</h2>
+          <p class="section-desc">
+            Every courtyard of S.D. City Public School reflects the trust placed in Hoshiarpur's oldest educational society, uniting moral grounding with contemporary academic discipline.
+          </p>
+        </div>
+
+        <div class="monograph-grid reveal">
+          <figure class="monograph-figure">
+            <img
+              src="assets/hero-campus.jpg"
+              alt="Sandstone arches and reflecting court at S.D. City Public School"
+              loading="lazy"
+            />
+            <figcaption class="media-caption">Academic Quadrangle, Adamwal Estate, Chintpurni Road</figcaption>
+          </figure>
+
+          <div class="monograph-story">
+            <div class="era-tabs" role="tablist" aria-label="Historical chapters">
+              <button type="button" class="era-tab is-active" role="tab" aria-selected="true" data-era="1890" id="tab-1890">1890</button>
+              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="philanthropy" id="tab-philanthropy">135 Kanals</button>
+              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="2008" id="tab-2008">2008</button>
+              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="today" id="tab-today">Today</button>
+            </div>
+
+            <div class="era-panel">
+              <article class="era-content is-active" id="era-1890" role="tabpanel" aria-labelledby="tab-1890">
+                <h3 class="sub-heading">Shri Sanatan Dharam Sabha takes root.</h3>
+                <p class="body-copy">
+                  Founded in 1890 as the oldest educational organization in Hoshiarpur, the Sabha began with a clear promise: to cultivate intellect anchored in Indian cultural traditions. Guided by visionaries including Sh. Lakshman Dass Sud, Pt. Lal Ji Ram, Lala Anant Ram Khullar, and Sh. Dwarka Das Sud, the trust grew into a Sanskrit College and premier senior secondary institutions.
+                </p>
+                <dl class="ledger-pairs">
+                  <div>
+                    <dt>Founding trust</dt>
+                    <dd>Shri Sanatan Dharam Sabha (Regd.)</dd>
+                  </div>
+                  <div>
+                    <dt>Year established</dt>
+                    <dd class="tabular">1890, Hoshiarpur</dd>
+                  </div>
+                  <div>
+                    <dt>Core ethos</dt>
+                    <dd>Culture, integrity, and service</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <article class="era-content" id="era-philanthropy" role="tabpanel" aria-labelledby="tab-philanthropy">
+                <h3 class="sub-heading">The endowment of Late Smt. Koklan Devi Sood.</h3>
+                <p class="body-copy">
+                  Remembered for her tranquility and generosity, Late Smt. Koklan Devi Sood donated 135 kanals of ancestral land along Chintpurni Road at Adamwal. Her gift made possible an expansive, unhurried green campus with natural light, shaded verandas, and open playing fields.
+                </p>
+                <dl class="ledger-pairs">
+                  <div>
+                    <dt>Land endowment</dt>
+                    <dd class="tabular">135 kanals (54,683 sq. m.)</dd>
+                  </div>
+                  <div>
+                    <dt>Patron donor</dt>
+                    <dd>Late Smt. Koklan Devi Sood</dd>
+                  </div>
+                  <div>
+                    <dt>Location</dt>
+                    <dd>Chintpurni Road, Adamwal</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <article class="era-content" id="era-2008" role="tabpanel" aria-labelledby="tab-2008">
+                <h3 class="sub-heading">Inaugurated for modern co-educational schooling.</h3>
+                <p class="body-copy">
+                  With registration opening on 20 November 2007 and the first academic session beginning in 2008–09, S.D. City Public School launched as an English-medium institution connecting enduring values with NCERT-aligned experiential inquiry, close faculty mentorship, and cultural life.
+                </p>
+                <dl class="ledger-pairs">
+                  <div>
+                    <dt>First session</dt>
+                    <dd class="tabular">2008–09</dd>
+                  </div>
+                  <div>
+                    <dt>CBSE affiliation</dt>
+                    <dd class="tabular">1630882 (School code 20858)</dd>
+                  </div>
+                  <div>
+                    <dt>Medium</dt>
+                    <dd>Co-educational English medium</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <article class="era-content" id="era-today" role="tabpanel" aria-labelledby="tab-today">
+                <h3 class="sub-heading">Preparing poised, independent thinkers for the world.</h3>
+                <p class="body-copy">
+                  Today, the school unites 75 classrooms, 7 dedicated laboratories, digital teaching tools, personality development seminars, and disciplined athletics within an intimate 1:28 teacher-student mentoring ratio. Scholars graduate with strong board results and calm civic responsibility.
+                </p>
+                <dl class="ledger-pairs">
+                  <div>
+                    <dt>Faculty strength</dt>
+                    <dd class="tabular">95 educators (1:28 ratio)</dd>
+                  </div>
+                  <div>
+                    <dt>Principal</dt>
+                    <dd>Ms. Anita Saini, M.A., M.Ed.</dd>
+                  </div>
+                  <div>
+                    <dt>Affiliation valid till</dt>
+                    <dd class="tabular">2030</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACADEMICS — Clean continuum with connected segmented tabs
+         =================================================================== -->
+    <section class="section section--stone" id="academics">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Structured for depth at every stage.</h2>
+          <p class="section-desc">
+            From early wonder in Pre-Nursery to board distinction in Class XII, our CBSE curriculum balances conceptual mastery with rhetoric, music, craft, and athletics.
+          </p>
+        </div>
+
+        <div class="wings-tabs reveal" role="tablist" aria-label="Academic wings">
+          <button type="button" class="wing-btn is-active" role="tab" aria-selected="true" data-wing="foundational" id="wing-tab-foundational">
+            <span class="wing-name">Foundational</span>
+            <span class="wing-grades">Pre-Nursery to UKG</span>
+          </button>
+          <button type="button" class="wing-btn" role="tab" aria-selected="false" data-wing="preparatory" id="wing-tab-preparatory">
+            <span class="wing-name">Preparatory &amp; middle</span>
+            <span class="wing-grades">Grades I to VIII</span>
+          </button>
+          <button type="button" class="wing-btn" role="tab" aria-selected="false" data-wing="secondary" id="wing-tab-secondary">
+            <span class="wing-name">Secondary</span>
+            <span class="wing-grades">Grades IX to X</span>
+          </button>
+          <button type="button" class="wing-btn" role="tab" aria-selected="false" data-wing="senior" id="wing-tab-senior">
+            <span class="wing-name">Senior secondary</span>
+            <span class="wing-grades">Grades XI to XII</span>
+          </button>
+        </div>
+
+        <div class="wing-panels reveal">
+          <article class="wing-detail is-active" id="wing-foundational" role="tabpanel" aria-labelledby="wing-tab-foundational">
+            <div class="wing-copy">
+              <h3 class="sub-heading">Gentle curiosity, joyful habits, and expressive language.</h3>
+              <p class="body-copy">
+                Young learners enter warm, unhurried classrooms shaped around play-led discovery, rhythm, storytelling, and early numeracy. Educators guide each child with patience to build confidence, kindness, and a lasting fondness for reading.
+              </p>
+              <ul class="wing-list">
+                <li>Sensory and activity-based learning</li>
+                <li>Phonetics and storytelling circles</li>
+                <li>Art, craft, music, and movement</li>
+                <li>Attentive early-years mentorship</li>
+              </ul>
+              <a href="#admissions" class="text-link">Enquire for early years</a>
+            </div>
+            <figure class="wing-media">
+              <img src="assets/courtyard-pavilion.jpg" alt="Open brick veranda and green morning lawn at S.D. City Public School" loading="lazy" />
+            </figure>
+          </article>
+
+          <article class="wing-detail" id="wing-preparatory" role="tabpanel" aria-labelledby="wing-tab-preparatory">
+            <div class="wing-copy">
+              <h3 class="sub-heading">Building strong foundations through experiential inquiry.</h3>
+              <p class="body-copy">
+                Students progress from guided exploration into structured study across mathematics, sciences, humanities, and languages. Projects, field visits, debates, and annual fetes turn classroom ideas into practical confidence.
+              </p>
+              <ul class="wing-list">
+                <li>NCERT experiential curriculum</li>
+                <li>Public speaking and debates</li>
+                <li>Guided laboratory and library hours</li>
+                <li>Inter-house sports and festivals</li>
+              </ul>
+              <a href="#admissions" class="text-link">Enquire for Grades I to VIII</a>
+            </div>
+            <figure class="wing-media">
+              <img src="assets/library-atelier.jpg" alt="Sunlit arched reading room with teak bookshelves" loading="lazy" />
+            </figure>
+          </article>
+
+          <article class="wing-detail" id="wing-secondary" role="tabpanel" aria-labelledby="wing-tab-secondary">
+            <div class="wing-copy">
+              <h3 class="sub-heading">Intellectual discipline and confident board readiness.</h3>
+              <p class="body-copy">
+                The secondary years cultivate analytical writing, structured experimentation, and independent study habits. Regular diagnostic reviews and close mentoring prepare each scholar for the Class X CBSE examinations with composure.
+              </p>
+              <ul class="wing-list">
+                <li>Dedicated practical laboratories</li>
+                <li>Personal academic advising</li>
+                <li>Analytical and writing workshops</li>
+                <li>Personality development seminars</li>
+              </ul>
+              <a href="#admissions" class="text-link">Enquire for secondary wing</a>
+            </div>
+            <figure class="wing-media">
+              <img src="assets/science-atelier.jpg" alt="Modern science studio with travertine benches and brass detailing" loading="lazy" />
+            </figure>
+          </article>
+
+          <article class="wing-detail" id="wing-senior" role="tabpanel" aria-labelledby="wing-tab-senior">
+            <div class="wing-copy">
+              <h3 class="sub-heading">Focused streams for university and civic leadership.</h3>
+              <p class="body-copy">
+                Senior scholars pursue CBSE coursework led by Post Graduate Teachers across Science, Commerce, and Humanities. Career dialogues, practical research, and a serene campus atmosphere support sustained focus.
+              </p>
+              <ul class="wing-list">
+                <li>Science, Commerce, and Humanities</li>
+                <li>Senior faculty mentorship and seminars</li>
+                <li>University and career orientation</li>
+                <li>Student leadership and cultural councils</li>
+              </ul>
+              <a href="#admissions" class="text-link">Schedule senior counselling</a>
+            </div>
+            <figure class="wing-media">
+              <img src="assets/hero-campus.jpg" alt="Architectural sandstone wing of S.D. City Public School" loading="lazy" />
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CAMPUS — Full-bleed dark pine architectural gallery
+         =================================================================== -->
+    <section class="section section--pine" id="campus">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Spaces designed for stillness and discovery.</h2>
+          <p class="section-desc">
+            Select any campus space to inspect its architecture, learning ethos, and daily student facilities.
+          </p>
+        </div>
+
+        <div class="spaces-grid">
+          <article class="space-item space-item--wide reveal" data-space="courtyard" tabindex="0" role="button" aria-label="Inspect Grounds and Veranda Pavilion">
+            <figure class="space-frame">
+              <img src="assets/courtyard-pavilion.jpg" alt="Green sports lawn and brick veranda near Shivalik foothills" loading="lazy" />
+            </figure>
+            <div class="space-meta">
+              <h3 class="space-title">Grounds and veranda pavilion</h3>
+              <span class="space-role tabular">135 kanals</span>
+            </div>
+            <p class="space-caption">
+              Manicured lawns framed by heritage trees and open verandas for morning assemblies, athletics, and annual fetes.
+            </p>
+          </article>
+
+          <article class="space-item space-item--tall reveal" data-space="arch" tabindex="0" role="button" aria-label="Inspect Academic Quadrangle">
+            <figure class="space-frame">
+              <img src="assets/hero-campus.jpg" alt="Sandstone arches and reflecting court" loading="lazy" />
+            </figure>
+            <div class="space-meta">
+              <h3 class="space-title">Academic quadrangle</h3>
+              <span class="space-role tabular">75 classrooms</span>
+            </div>
+            <p class="space-caption">
+              Daylit classrooms and shaded arcades built for calm dialogue between faculty and scholars.
+            </p>
+          </article>
+
+          <article class="space-item space-item--half reveal" data-space="library" tabindex="0" role="button" aria-label="Inspect Reading Atelier and Library">
+            <figure class="space-frame">
+              <img src="assets/library-atelier.jpg" alt="Teak bookshelves and arched windows in the school library" loading="lazy" />
+            </figure>
+            <div class="space-meta">
+              <h3 class="space-title">Reading room and library</h3>
+              <span class="space-role">Quiet study</span>
+            </div>
+            <p class="space-caption">
+              A timber-lined archive of literature, reference volumes, and periodicals bathed in natural daylight.
+            </p>
+          </article>
+
+          <article class="space-item space-item--half reveal" data-space="science" tabindex="0" role="button" aria-label="Inspect Science and Innovation Studio">
+            <figure class="space-frame">
+              <img src="assets/science-atelier.jpg" alt="Bright travertine science benches and modern lab equipment" loading="lazy" />
+            </figure>
+            <div class="space-meta">
+              <h3 class="space-title">Science and innovation studio</h3>
+              <span class="space-role tabular">7 labs</span>
+            </div>
+            <p class="space-caption">
+              Purpose-built laboratories for Physics, Chemistry, Biology, and hands-on computational inquiry.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VOICES — Quiet typographic leadership statement
+         =================================================================== -->
+    <section class="section" id="leadership">
+      <div class="container">
+        <div class="voices-layout reveal">
+          <blockquote class="principal-quote">
+            <p class="quote-body">
+              “Every child is a gift to mankind. Beyond academic results, we dedicate ourselves to shaping compassionate, self-reliant individuals rooted in Indian cultural heritage and ready for a wider world.”
+            </p>
+            <footer class="quote-attribution">
+              <span class="quote-name">Ms. Anita Saini</span>
+              <span class="quote-role">Principal, M.A., M.Ed.</span>
+            </footer>
+          </blockquote>
+
+          <div class="stewardship-notes">
+            <div class="note-row">
+              <h3 class="note-heading">Management philosophy</h3>
+              <p class="body-copy">
+                S.D. City Public School is a shared movement uniting student, teacher, and parent around curiosity, technology, and enduring moral values, guided by Sh. Sachin Malhotra and the Managing Committee.
+              </p>
+            </div>
+            <div class="note-row">
+              <h3 class="note-heading">Safe campus and transport</h3>
+              <p class="body-copy">
+                Dedicated school buses connect neighbourhoods across Hoshiarpur at nominal charges, each accompanied by a full-time caretaker to ensure safe morning boarding and afternoon drop-off.
+              </p>
+              <button type="button" class="text-link" id="openFeeModalBtn">View fee and bank details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LIVE UPDATES LEDGER — Dynamically hydrated from js/store.js
+         =================================================================== -->
+    <section class="section section--stone" id="updates">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Notices, circulars, and exam schedules.</h2>
+          <p class="section-desc">
+            Published directly by the administrative office at the Adamwal campus.
+          </p>
+        </div>
+
+        <div class="reveal">
+          <div class="ledger-controls" role="tablist" aria-label="Update categories">
+            <button type="button" class="ledger-tab is-active" role="tab" aria-selected="true" data-ledger="notices">Notices and circulars</button>
+            <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-ledger="exams">Exam updates</button>
+          </div>
+
+          <div class="ledger-board" id="liveLedgerBoard" aria-live="polite">
+            <p class="ledger-empty">Loading campus updates...</p>
+          </div>
+
+          <div class="ledger-footer">
+            <span class="tabular" id="liveStatsLine">95 teachers, 1:28 ratio, 75 classrooms, 7 labs, affiliation valid till 2030</span>
+            <a href="admin.html" class="text-link">Open admin studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ADMISSIONS — Calm concierge desk
+         =================================================================== -->
+    <section class="section" id="admissions">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Begin your family's chapter with us.</h2>
+          <p class="section-desc">
+            Applications and private campus walkthroughs are open for the 2027–28 session across Pre-Nursery through Grade XII.
+          </p>
+        </div>
+
+        <div class="admissions-grid reveal">
+          <div class="admissions-info">
+            <p class="body-copy">
+              Choosing a school deserves an unhurried conversation. Submit an enquiry to receive a call from the desk and schedule a quiet morning visit to the Chintpurni Road campus.
+            </p>
+
+            <ol class="steps-list">
+              <li class="step-row">
+                <h3 class="step-title">Submit an enquiry</h3>
+                <p class="body-copy">Share student details and the preferred grade through the admissions desk.</p>
+              </li>
+              <li class="step-row">
+                <h3 class="step-title">Visit the campus</h3>
+                <p class="body-copy">Meet our counsellor and walk through the academic wings, laboratories, and lawns.</p>
+              </li>
+              <li class="step-row">
+                <h3 class="step-title">Complete registration</h3>
+                <p class="body-copy">Review transparent documentation and welcome your child to the school community.</p>
+              </li>
+            </ol>
+
+            <div class="utility-links">
+              <button type="button" class="text-link" id="openCbseBtn2">CBSE mandatory disclosure</button>
+              <button type="button" class="text-link" id="openFeeModalBtn2">Fee and payment information</button>
+            </div>
+          </div>
+
+          <div class="enquiry-panel">
+            <div class="enquiry-head">
+              <h3 class="sub-heading">Admission enquiry</h3>
+              <p class="meta-copy tabular">Mon to Fri, 7:50 AM to 2:00 PM. Sat, 8:50 AM to 3:00 PM.</p>
+            </div>
+
+            <form id="admissionForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="studentName">Name of student</label>
+                  <input class="form-control" type="text" id="studentName" name="studentName" placeholder="Aarav Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="parentName">Parent or guardian name</label>
+                  <input class="form-control" type="text" id="parentName" name="parentName" placeholder="Rajesh Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="parentPhone">Mobile number</label>
+                  <input class="form-control tabular" type="tel" id="parentPhone" name="parentPhone" placeholder="+91 98XXX XXXXX" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="parentEmail">Email address</label>
+                  <input class="form-control" type="email" id="parentEmail" name="parentEmail" placeholder="name@example.com" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="gradeSelect">Grade seeking admission</label>
+                  <select class="form-control" id="gradeSelect" name="gradeSelect" required>
+                    <option value="">Select class</option>
+                    <option>Pre-Nursery</option>
+                    <option>Nursery / LKG / UKG</option>
+                    <option>Grades I – V</option>
+                    <option>Grades VI – VIII</option>
+                    <option>Grades IX – X</option>
+                    <option>Grades XI – XII (Science)</option>
+                    <option>Grades XI – XII (Commerce)</option>
+                    <option>Grades XI – XII (Humanities)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="visitDay">Preferred visit slot</label>
+                  <select class="form-control" id="visitDay" name="visitDay">
+                    <option value="Morning, 9:00 AM">Morning, 9:00 AM</option>
+                    <option value="Midday, 11:30 AM">Midday, 11:30 AM</option>
+                    <option value="Saturday, 10:00 AM">Saturday, 10:00 AM</option>
+                  </select>
+                </div>
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="notes">Questions or notes (optional)</label>
+                  <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Transport route, co-curricular interests, or academic questions"></textarea>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <span class="meta-copy tabular">Direct desk: +91 62397 45592</span>
+                <button type="submit" class="btn btn--primary" id="submitEnquiryBtn">Submit enquiry</button>
+              </div>
+            </form>
+
+            <div class="form-confirmation" id="formConfirmation" aria-live="polite">
+              <h3 class="sub-heading">Enquiry received</h3>
+              <p class="body-copy" id="confirmSummary">
+                Thank you. Our admissions office on Chintpurni Road will reach out shortly to confirm your campus walkthrough.
+              </p>
+              <button type="button" class="text-link" id="resetFormBtn">Submit another enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER — Deep pine architectural colophon
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-wordmark">
+            <svg class="brand-crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 4L40 12V25C40 34.4 33.1 41.2 24 44C14.9 41.2 8 34.4 8 25V12L24 4Z" stroke="currentColor" stroke-width="1.5" />
+              <path d="M24 9L35 14.5V24.5C35 31.3 30.2 36.4 24 38.7C17.8 36.4 13 31.3 13 24.5V14.5L24 9Z" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+              <path d="M24 15V31M18 22C18 18.6 20.7 16 24 16C27.3 16 30 18.6 30 22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="24" cy="31" r="1.6" fill="currentColor" />
+            </svg>
+            <span class="brand-name">S.D. City Public School</span>
+          </div>
+          <p class="footer-desc">
+            A CBSE-affiliated co-educational senior secondary school under Shri Sanatan Dharam Sabha, established in Hoshiarpur in 1890.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#heritage">Heritage</a></li>
+            <li><a href="#academics">Academics</a></li>
+            <li><a href="#campus">Campus</a></li>
+            <li><a href="#updates">Updates</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Governance</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-modal-trigger="cbseModal">CBSE disclosure</button></li>
+            <li><button type="button" data-modal-trigger="feeModal">Fee and bank details</button></li>
+            <li><a href="admin.html">Admin studio</a></li>
+            <li class="footer-meta tabular">Affiliation 1630882</li>
+            <li class="footer-meta tabular">School code 20858</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Campus address</h4>
+          <p class="footer-desc">
+            Chintpurni Road, Adamwal,<br />
+            Hoshiarpur, Punjab 146001
+          </p>
+          <p class="footer-desc tabular">
+            <a href="tel:+916239745592">+91 62397 45592</a><br />
+            <a href="mailto:sdcity_school@hotmail.com">sdcity_school@hotmail.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 S.D. City Public School, Hoshiarpur. All rights reserved.</span>
+        <span>Shri Sanatan Dharam Sabha (Regd.), Est. 1890</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: Campus space dossier
+       ===================================================================== -->
+  <div class="modal-backdrop" id="spaceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="spaceModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="spaceModalTitle">Campus space</h3>
+        <button type="button" class="modal-close" data-close-modal>Close</button>
+      </div>
+      <div class="modal-body" id="spaceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: CBSE Mandatory Disclosure
+       ===================================================================== -->
+  <div class="modal-backdrop" id="cbseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cbseModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="cbseModalTitle">CBSE mandatory disclosure</h3>
+        <button type="button" class="modal-close" data-close-modal>Close</button>
+      </div>
+      <div class="modal-body">
+        <p class="body-copy">
+          Public governance record aligned with Central Board of Secondary Education guidelines.
+        </p>
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Official record</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Name of school</td><td>S.D. City Public School</td></tr>
+            <tr><td>Managing trust</td><td>Shri Sanatan Dharam Sabha (Regd.), Hoshiarpur</td></tr>
+            <tr><td>CBSE affiliation no.</td><td class="tabular">1630882</td></tr>
+            <tr><td>School code</td><td class="tabular">20858</td></tr>
+            <tr><td>Principal</td><td>Ms. Anita Saini (M.A., M.Ed.)</td></tr>
+            <tr><td>Address</td><td>Chintpurni Road, Adamwal, Hoshiarpur 146001, Punjab</td></tr>
+            <tr><td>Official email</td><td>sdcity_school@hotmail.com</td></tr>
+            <tr><td>Contact number</td><td class="tabular">+91 62397 45592</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: Fee & Bank Details
+       ===================================================================== -->
+  <div class="modal-backdrop" id="feeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="feeModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="feeModalTitle">Fee desk and bank details</h3>
+        <button type="button" class="modal-close" data-close-modal>Close</button>
+      </div>
+      <div class="modal-body">
+        <p class="body-copy">
+          Tuition and session dues may be remitted directly to the official school account below. Please retain the transaction reference for receipt verification at the office.
+        </p>
+        <dl class="bank-ledger">
+          <div><dt>Account name</dt><dd>SD CITY PUBLIC SCHOOL</dd></div>
+          <div><dt>Bank</dt><dd>AXIS BANK</dd></div>
+          <div><dt>Account number</dt><dd class="tabular">913010020296117</dd></div>
+          <div><dt>IFSC code</dt><dd class="tabular">UTIB0002122</dd></div>
+        </dl>
+        <p class="meta-copy" style="margin-top:1.25rem;">
+          Fee schedules vary by wing (Pre-Nursery through Grade XII). Contact +91 62397 45592 for the latest circular.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

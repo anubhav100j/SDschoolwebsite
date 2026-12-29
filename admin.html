@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDCPS Admin Studio — Notices, Exams &amp; School Profile</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%2314261E'/%3E%3Cpath d='M24 6L38 13V25C38 33.4 31.8 39.4 24 42C16.2 39.4 10 33.4 10 25V13L24 6Z' stroke='%23C6A46D' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand">
+          <div class="admin-brand-title">SDCPS Admin Studio</div>
+          <span class="admin-brand-sub">Content Management · Demo</span>
+        </div>
+
+        <nav class="admin-nav" aria-label="Admin sections">
+          <button type="button" class="admin-nav-btn is-active" data-panel="notices">
+            <span>Notices &amp; Circulars</span>
+            <span class="nav-count" id="countNotices">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-panel="exams">
+            <span>Exam Updates</span>
+            <span class="nav-count" id="countExams">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-panel="profile">
+            <span>School Info &amp; Stats</span>
+            <span class="nav-count">Live</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-footer">
+        <span class="role-chip">Mode: Principal / Admin Desk</span>
+        <a href="index.html" class="btn btn--outline-light" style="width:100%;">← View Live Website</a>
+        <button type="button" class="btn btn--outline-light" id="exportJsonBtn" style="width:100%; font-size:0.7rem;">Export JSON Backup</button>
+        <button type="button" class="btn btn--outline-light" id="resetSeedBtn" style="width:100%; font-size:0.7rem; opacity:0.75;">Reset to Seed Data</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <span class="eyebrow">Dynamic Website Control · sdcpschool.in</span>
+          <h1 class="admin-page-title" id="adminPageTitle">Notices &amp; Circulars</h1>
+        </div>
+        <div class="admin-topbar-actions">
+          <span class="section-index" id="lastUpdatedLabel">Last synced: —</span>
+        </div>
+      </header>
+
+      <!-- KPI Summary Strip -->
+      <section class="kpi-strip" aria-label="Content summary">
+        <div class="kpi-card">
+          <div class="kpi-label">Live Notices</div>
+          <div class="kpi-value" id="kpiNotices">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Exam Updates</div>
+          <div class="kpi-value" id="kpiExams">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Faculty</div>
+          <div class="kpi-value" id="kpiTeachers">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Affiliation Valid</div>
+          <div class="kpi-value" id="kpiAffiliation">—</div>
+        </div>
+      </section>
+
+      <!-- PANEL 1: NOTICES -->
+      <section class="admin-panel is-active" id="panel-notices">
+        <div class="cms-grid">
+          <div class="cms-card">
+            <h2 class="cms-card-title" id="noticeFormTitle">Publish New Notice</h2>
+            <form id="noticeForm" class="cms-form-stack">
+              <input type="hidden" id="noticeId" />
+              <div class="form-group">
+                <label class="form-label" for="noticeTitle">Headline *</label>
+                <input class="form-control" id="noticeTitle" required placeholder="e.g. Revised Winter Timings" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="noticeCategory">Category</label>
+                <select class="form-control" id="noticeCategory">
+                  <option>Notice</option>
+                  <option>Urgent</option>
+                  <option>Holiday</option>
+                  <option>Circular</option>
+                  <option>Event</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="noticeWing">Target Wing</label>
+                <select class="form-control" id="noticeWing">
+                  <option>All Wings</option>
+                  <option>Pre-Primary</option>
+                  <option>Primary</option>
+                  <option>Middle &amp; Senior</option>
+                  <option>Senior Secondary</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="noticeDate">Publish Date *</label>
+                <input class="form-control" type="date" id="noticeDate" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="noticeSummary">Summary *</label>
+                <textarea class="form-control" id="noticeSummary" rows="3" required placeholder="Short update displayed to parents..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="noticePdf">Attachment URL (Optional PDF)</label>
+                <input class="form-control" id="noticePdf" placeholder="https://..." />
+              </div>
+              <div class="check-row">
+                <label class="check-label"><input type="checkbox" id="noticePinned" /> Pin to top</label>
+                <label class="check-label"><input type="checkbox" id="noticePublished" checked /> Published live</label>
+              </div>
+              <div style="display:flex; gap:0.65rem; margin-top:0.4rem;">
+                <button type="submit" class="btn btn--primary" style="flex:1;">Save Notice</button>
+                <button type="button" class="btn btn--outline" id="cancelNoticeEdit" style="display:none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="cms-card">
+            <h2 class="cms-card-title">Published &amp; Draft Notices</h2>
+            <div class="record-list" id="noticeList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: EXAMS -->
+      <section class="admin-panel" id="panel-exams">
+        <div class="cms-grid">
+          <div class="cms-card">
+            <h2 class="cms-card-title" id="examFormTitle">Add Exam Update</h2>
+            <form id="examForm" class="cms-form-stack">
+              <input type="hidden" id="examId" />
+              <div class="form-group">
+                <label class="form-label" for="examTitle">Exam Title *</label>
+                <input class="form-control" id="examTitle" required placeholder="e.g. Unit Test II Schedule" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="examGrades">Grades *</label>
+                <input class="form-control" id="examGrades" required placeholder="e.g. Grades VI – VIII" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="examDate">Commencement Date *</label>
+                <input class="form-control" type="date" id="examDate" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="examStatus">Status</label>
+                <select class="form-control" id="examStatus">
+                  <option>Upcoming</option>
+                  <option>Schedule Live</option>
+                  <option>Completed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="examNotes">Instructions / Notes *</label>
+                <textarea class="form-control" id="examNotes" rows="3" required placeholder="Reporting time, exam hall, or result release note..."></textarea>
+              </div>
+              <div class="check-row">
+                <label class="check-label"><input type="checkbox" id="examPublished" checked /> Published live</label>
+              </div>
+              <div style="display:flex; gap:0.65rem; margin-top:0.4rem;">
+                <button type="submit" class="btn btn--primary" style="flex:1;">Save Exam Update</button>
+                <button type="button" class="btn btn--outline" id="cancelExamEdit" style="display:none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="cms-card">
+            <h2 class="cms-card-title">Exam Schedule Ledger</h2>
+            <div class="record-list" id="examList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: SCHOOL PROFILE & STATS -->
+      <section class="admin-panel" id="panel-profile">
+        <div class="cms-card">
+          <h2 class="cms-card-title">School Profile, Contact &amp; Official Stats</h2>
+          <p style="font-size:0.9rem; color:var(--ink-secondary); margin-bottom:1.5rem;">
+            Changes saved here immediately update the live public homepage, header badges, and CBSE Mandatory Disclosure drawer.
+          </p>
+          <form id="profileForm">
+            <div class="profile-form-grid">
+              <div class="form-group">
+                <label class="form-label" for="profSession">Admission Session Label</label>
+                <input class="form-control" id="profSession" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profValidTill">CBSE Affiliation Valid Till</label>
+                <input class="form-control" id="profValidTill" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profPrincipal">Principal Name</label>
+                <input class="form-control" id="profPrincipal" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profPrincipalQual">Principal Qualification</label>
+                <input class="form-control" id="profPrincipalQual" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profPhone">Official Contact Number</label>
+                <input class="form-control" id="profPhone" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profEmail">Official Email</label>
+                <input class="form-control" id="profEmail" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="statTeachers">Total Teachers</label>
+                <input class="form-control" id="statTeachers" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="statRatio">Teacher-Section Ratio</label>
+                <input class="form-control" id="statRatio" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="statClassrooms">Total Classrooms</label>
+                <input class="form-control" id="statClassrooms" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="statLabs">Laboratories (incl. Computer)</label>
+                <input class="form-control" id="statLabs" />
+              </div>
+            </div>
+            <div style="margin-top:1.75rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+              <span class="form-note">Persisted via <code>SDCPSStore</code> adapter</span>
+              <button type="submit" class="btn btn--primary">Save School Info</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="adminToast" role="status" aria-live="polite">Saved</div>
+
+  <script src="js/store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
