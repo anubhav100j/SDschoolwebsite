@@ -151,7 +151,7 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- =====================================================================
-       NAVIGATION — Transparent over hero, crisp limestone surface on scroll
+       NAVIGATION — Over the campus sky, frosted on scroll
        ===================================================================== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -205,151 +205,158 @@
   </aside>
 
   <main id="top">
-    <!-- ===================================================================
-         HERO — Full-bleed architectural takeover from y = 0
-         =================================================================== -->
-    <section class="hero">
-      <div class="hero-media" aria-hidden="true">
-        <img
-          src="assets/courtyard-pavilion.jpg"
-          alt=""
-          class="hero-img"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <div class="hero-scrim"></div>
-      </div>
-
-      <div class="container hero-content">
-        <h1 class="hero-title">Rooted in heritage, built for tomorrow.</h1>
-        <p class="hero-lead">
-          CBSE Senior Secondary education across 135 kanals in Hoshiarpur, carrying forward the 1890 legacy of Shri Sanatan Dharam Sabha.
-        </p>
-        <div class="hero-action">
-          <a href="#admissions" class="btn btn--hero" id="heroTourBtn">Request a campus visit</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         HERITAGE — Asymmetric architectural monograph with interactive chapters
-         =================================================================== -->
-    <section class="section" id="heritage">
-      <div class="container">
-        <div class="heritage-intro reveal">
-          <h2 class="section-title">A century of quiet stewardship in Hoshiarpur.</h2>
-          <p class="section-desc">
-            Every courtyard of S.D. City Public School reflects the trust placed in Hoshiarpur's oldest educational society, uniting moral grounding with contemporary academic discipline.
-          </p>
+    <div class="home-opening">
+      <!-- ===================================================================
+           HERO — Full-screen campus entrance
+           =================================================================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-title">
+              A CBSE school where students build confidence
+              <em>in class and on the field.</em>
+            </h1>
+            <a href="#admissions" class="btn btn--hero" id="heroTourBtn">Request a campus visit</a>
+          </div>
         </div>
 
-        <div class="monograph-grid reveal">
-          <figure class="monograph-figure">
+        <div class="hero-media">
+          <div class="hero-image-frame">
             <img
-              src="assets/hero-campus.jpg"
-              alt="Sandstone arches and reflecting court at S.D. City Public School"
-              loading="lazy"
+              src="assets/hero-building-960.webp"
+              srcset="assets/hero-building-960.webp 960w, assets/hero-building-1920.webp 1920w"
+              sizes="100vw"
+              width="1920"
+              height="1080"
+              alt="Students approach the arched school entrance beneath the maroon S.D. City Public School sign."
+              class="hero-img"
+              loading="eager"
+              fetchpriority="high"
             />
-            <figcaption class="media-caption">Academic Quadrangle, Adamwal Estate, Chintpurni Road</figcaption>
-          </figure>
+          </div>
+        </div>
+      </section>
 
-          <div class="monograph-story">
-            <div class="era-tabs" role="tablist" aria-label="Historical chapters">
-              <button type="button" class="era-tab is-active" role="tab" aria-selected="true" data-era="1890" id="tab-1890">1890</button>
-              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="philanthropy" id="tab-philanthropy">135 Kanals</button>
-              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="2008" id="tab-2008">2008</button>
-              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="today" id="tab-today">Today</button>
-            </div>
+      <!-- ===================================================================
+           HERITAGE — Asymmetric architectural monograph with interactive chapters
+           =================================================================== -->
+      <section class="section" id="heritage">
+        <div class="container">
+          <div class="heritage-intro">
+            <h2 class="section-title">A century of quiet stewardship in Hoshiarpur.</h2>
+            <p class="section-desc">
+              Every courtyard of S.D. City Public School reflects the trust placed in Hoshiarpur's oldest educational society, uniting moral grounding with contemporary academic discipline.
+            </p>
+          </div>
 
-            <div class="era-panel">
-              <article class="era-content is-active" id="era-1890" role="tabpanel" aria-labelledby="tab-1890">
-                <h3 class="sub-heading">Shri Sanatan Dharam Sabha takes root.</h3>
-                <p class="body-copy">
-                  Founded in 1890 as the oldest educational organization in Hoshiarpur, the Sabha began with a clear promise: to cultivate intellect anchored in Indian cultural traditions. Guided by visionaries including Sh. Lakshman Dass Sud, Pt. Lal Ji Ram, Lala Anant Ram Khullar, and Sh. Dwarka Das Sud, the trust grew into a Sanskrit College and premier senior secondary institutions.
-                </p>
-                <dl class="ledger-pairs">
-                  <div>
-                    <dt>Founding trust</dt>
-                    <dd>Shri Sanatan Dharam Sabha (Regd.)</dd>
-                  </div>
-                  <div>
-                    <dt>Year established</dt>
-                    <dd class="tabular">1890, Hoshiarpur</dd>
-                  </div>
-                  <div>
-                    <dt>Core ethos</dt>
-                    <dd>Culture, integrity, and service</dd>
-                  </div>
-                </dl>
-              </article>
+          <div class="monograph-grid reveal">
+            <figure class="monograph-figure">
+              <img
+                src="assets/hero-campus.jpg"
+                alt="Sandstone arches and reflecting court at S.D. City Public School"
+                loading="lazy"
+              />
+              <figcaption class="media-caption">Academic Quadrangle, Adamwal Estate, Chintpurni Road</figcaption>
+            </figure>
 
-              <article class="era-content" id="era-philanthropy" role="tabpanel" aria-labelledby="tab-philanthropy">
-                <h3 class="sub-heading">The endowment of Late Smt. Koklan Devi Sood.</h3>
-                <p class="body-copy">
-                  Remembered for her tranquility and generosity, Late Smt. Koklan Devi Sood donated 135 kanals of ancestral land along Chintpurni Road at Adamwal. Her gift made possible an expansive, unhurried green campus with natural light, shaded verandas, and open playing fields.
-                </p>
-                <dl class="ledger-pairs">
-                  <div>
-                    <dt>Land endowment</dt>
-                    <dd class="tabular">135 kanals (54,683 sq. m.)</dd>
-                  </div>
-                  <div>
-                    <dt>Patron donor</dt>
-                    <dd>Late Smt. Koklan Devi Sood</dd>
-                  </div>
-                  <div>
-                    <dt>Location</dt>
-                    <dd>Chintpurni Road, Adamwal</dd>
-                  </div>
-                </dl>
-              </article>
+            <div class="monograph-story">
+              <div class="era-tabs" role="tablist" aria-label="Historical chapters">
+                <button type="button" class="era-tab is-active" role="tab" aria-selected="true" data-era="1890" id="tab-1890">1890</button>
+                <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="philanthropy" id="tab-philanthropy">135 Kanals</button>
+                <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="2008" id="tab-2008">2008</button>
+                <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="today" id="tab-today">Today</button>
+              </div>
 
-              <article class="era-content" id="era-2008" role="tabpanel" aria-labelledby="tab-2008">
-                <h3 class="sub-heading">Inaugurated for modern co-educational schooling.</h3>
-                <p class="body-copy">
-                  With registration opening on 20 November 2007 and the first academic session beginning in 2008–09, S.D. City Public School launched as an English-medium institution connecting enduring values with NCERT-aligned experiential inquiry, close faculty mentorship, and cultural life.
-                </p>
-                <dl class="ledger-pairs">
-                  <div>
-                    <dt>First session</dt>
-                    <dd class="tabular">2008–09</dd>
-                  </div>
-                  <div>
-                    <dt>CBSE affiliation</dt>
-                    <dd class="tabular">1630882 (School code 20858)</dd>
-                  </div>
-                  <div>
-                    <dt>Medium</dt>
-                    <dd>Co-educational English medium</dd>
-                  </div>
-                </dl>
-              </article>
+              <div class="era-panel">
+                <article class="era-content is-active" id="era-1890" role="tabpanel" aria-labelledby="tab-1890">
+                  <h3 class="sub-heading">Shri Sanatan Dharam Sabha takes root.</h3>
+                  <p class="body-copy">
+                    Founded in 1890 as the oldest educational organization in Hoshiarpur, the Sabha began with a clear promise: to cultivate intellect anchored in Indian cultural traditions. Guided by visionaries including Sh. Lakshman Dass Sud, Pt. Lal Ji Ram, Lala Anant Ram Khullar, and Sh. Dwarka Das Sud, the trust grew into a Sanskrit College and premier senior secondary institutions.
+                  </p>
+                  <dl class="ledger-pairs">
+                    <div>
+                      <dt>Founding trust</dt>
+                      <dd>Shri Sanatan Dharam Sabha (Regd.)</dd>
+                    </div>
+                    <div>
+                      <dt>Year established</dt>
+                      <dd class="tabular">1890, Hoshiarpur</dd>
+                    </div>
+                    <div>
+                      <dt>Core ethos</dt>
+                      <dd>Culture, integrity, and service</dd>
+                    </div>
+                  </dl>
+                </article>
 
-              <article class="era-content" id="era-today" role="tabpanel" aria-labelledby="tab-today">
-                <h3 class="sub-heading">Preparing poised, independent thinkers for the world.</h3>
-                <p class="body-copy">
-                  Today, the school unites 75 classrooms, 7 dedicated laboratories, digital teaching tools, personality development seminars, and disciplined athletics within an intimate 1:28 teacher-student mentoring ratio. Scholars graduate with strong board results and calm civic responsibility.
-                </p>
-                <dl class="ledger-pairs">
-                  <div>
-                    <dt>Faculty strength</dt>
-                    <dd class="tabular">95 educators (1:28 ratio)</dd>
-                  </div>
-                  <div>
-                    <dt>Principal</dt>
-                    <dd>Ms. Anita Saini, M.A., M.Ed.</dd>
-                  </div>
-                  <div>
-                    <dt>Affiliation valid till</dt>
-                    <dd class="tabular">2030</dd>
-                  </div>
-                </dl>
-              </article>
+                <article class="era-content" id="era-philanthropy" role="tabpanel" aria-labelledby="tab-philanthropy">
+                  <h3 class="sub-heading">The endowment of Late Smt. Koklan Devi Sood.</h3>
+                  <p class="body-copy">
+                    Remembered for her tranquility and generosity, Late Smt. Koklan Devi Sood donated 135 kanals of ancestral land along Chintpurni Road at Adamwal. Her gift made possible an expansive, unhurried green campus with natural light, shaded verandas, and open playing fields.
+                  </p>
+                  <dl class="ledger-pairs">
+                    <div>
+                      <dt>Land endowment</dt>
+                      <dd class="tabular">135 kanals (54,683 sq. m.)</dd>
+                    </div>
+                    <div>
+                      <dt>Patron donor</dt>
+                      <dd>Late Smt. Koklan Devi Sood</dd>
+                    </div>
+                    <div>
+                      <dt>Location</dt>
+                      <dd>Chintpurni Road, Adamwal</dd>
+                    </div>
+                  </dl>
+                </article>
+
+                <article class="era-content" id="era-2008" role="tabpanel" aria-labelledby="tab-2008">
+                  <h3 class="sub-heading">Inaugurated for modern co-educational schooling.</h3>
+                  <p class="body-copy">
+                    With registration opening on 20 November 2007 and the first academic session beginning in 2008–09, S.D. City Public School launched as an English-medium institution connecting enduring values with NCERT-aligned experiential inquiry, close faculty mentorship, and cultural life.
+                  </p>
+                  <dl class="ledger-pairs">
+                    <div>
+                      <dt>First session</dt>
+                      <dd class="tabular">2008–09</dd>
+                    </div>
+                    <div>
+                      <dt>CBSE affiliation</dt>
+                      <dd class="tabular">1630882 (School code 20858)</dd>
+                    </div>
+                    <div>
+                      <dt>Medium</dt>
+                      <dd>Co-educational English medium</dd>
+                    </div>
+                  </dl>
+                </article>
+
+                <article class="era-content" id="era-today" role="tabpanel" aria-labelledby="tab-today">
+                  <h3 class="sub-heading">Preparing poised, independent thinkers for the world.</h3>
+                  <p class="body-copy">
+                    Today, the school unites 75 classrooms, 7 dedicated laboratories, digital teaching tools, personality development seminars, and disciplined athletics within an intimate 1:28 teacher-student mentoring ratio. Scholars graduate with strong board results and calm civic responsibility.
+                  </p>
+                  <dl class="ledger-pairs">
+                    <div>
+                      <dt>Faculty strength</dt>
+                      <dd class="tabular">95 educators (1:28 ratio)</dd>
+                    </div>
+                    <div>
+                      <dt>Principal</dt>
+                      <dd>Ms. Anita Saini, M.A., M.Ed.</dd>
+                    </div>
+                    <div>
+                      <dt>Affiliation valid till</dt>
+                      <dd class="tabular">2030</dd>
+                    </div>
+                  </dl>
+                </article>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ===================================================================
          ACADEMICS — Clean continuum with connected segmented tabs
