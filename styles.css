@@ -455,6 +455,7 @@ input, select, textarea {
   );
   position: absolute;
   inset: 0 0 calc(-1 * var(--opening-overlap));
+  z-index: 0;
   -webkit-mask-image: var(--foreground-fade);
   mask-image: var(--foreground-fade);
   pointer-events: none;
@@ -464,6 +465,12 @@ input, select, textarea {
   position: absolute;
   inset: 0;
   overflow: hidden;
+}
+
+.hero-image-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-img {
@@ -494,7 +501,7 @@ input, select, textarea {
   position: relative;
   inset-block-start: clamp(1.25rem, 8svh, 4.5rem);
   inset-inline-start: clamp(-1rem, -1vw, -.5rem);
-  z-index: 1;
+  z-index: 2;
 }
 
 .hero-copy {
@@ -1399,14 +1406,15 @@ input, select, textarea {
   }
 
   .hero {
-    --mobile-photo-height: clamp(16.5rem, min(110vw, 56svh), 34rem);
+    --mobile-photo-height: clamp(20rem, min(148vw, 69svh), 40rem);
     align-items: end;
     min-height: 100svh;
-    padding-block: calc(var(--mobile-photo-height) - 1rem) clamp(2.75rem, 12svh, 7.25rem);
+    padding-block: calc(var(--mobile-photo-height) - 0.75rem) clamp(1.75rem, 9svh, 5.5rem);
   }
 
   .hero-content {
     inset: auto;
+    z-index: 2;
     padding-inline: clamp(1.25rem, 6vw, 2.75rem);
   }
 
@@ -1426,13 +1434,13 @@ input, select, textarea {
   }
 
   .hero-image-frame {
-    --photo-blend: linear-gradient(#000 73%, rgb(0 0 0 / .62) 86%, transparent);
+    --photo-blend: linear-gradient(#000 84%, rgb(0 0 0 / .62) 93%, transparent);
     -webkit-mask-image: var(--photo-blend);
     mask-image: var(--photo-blend);
   }
 
   .hero-img {
-    object-position: center top;
+    object-position: center bottom;
   }
 
   .hero-media::after {

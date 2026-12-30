@@ -223,17 +223,27 @@
 
         <div class="hero-media">
           <div class="hero-image-frame">
-            <img
-              src="assets/hero-building-960.webp"
-              srcset="assets/hero-building-960.webp 960w, assets/hero-building-1920.webp 1920w"
-              sizes="100vw"
-              width="1920"
-              height="1080"
-              alt="Students approach the arched school entrance beneath the maroon S.D. City Public School sign."
-              class="hero-img"
-              loading="eager"
-              fetchpriority="high"
-            />
+            <picture>
+              <source
+                media="(max-width: 760px)"
+                srcset="assets/hero-building-mobile-960.webp 960w, assets/hero-building-mobile-1440.webp 1440w"
+                sizes="100vw"
+                type="image/webp"
+                width="1440"
+                height="1099"
+              />
+              <img
+                src="assets/hero-building-960.webp"
+                srcset="assets/hero-building-960.webp 960w, assets/hero-building-1920.webp 1920w"
+                sizes="100vw"
+                width="1920"
+                height="1080"
+                alt="Students approach the arched school entrance beneath the maroon S.D. City Public School sign."
+                class="hero-img"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
           </div>
         </div>
       </section>
