@@ -166,15 +166,248 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="#heritage" class="nav-link">Heritage</a>
-        <a href="#academics" class="nav-link">Academics</a>
-        <a href="#campus" class="nav-link">Campus</a>
-        <a href="#updates" class="nav-link">Updates</a>
-        <a href="#admissions" class="nav-link">Admissions</a>
+        <a href="#top" class="nav-link is-active" data-nav-section="top">Home</a>
+        <a href="#heritage" class="nav-link" data-nav-section="heritage">About Us</a>
+        <div class="nav-dropdown" id="lifeDropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger"
+            id="lifeDropdownBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="lifeDropdownMenu"
+            data-nav-sections="campus updates"
+          >
+            <span>Life at S.D.</span>
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="lifeDropdownMenu" aria-label="Life at S.D. submenu">
+            <div class="mega-menu-grid">
+              <div class="mega-menu-list">
+                <a
+                  href="#campus"
+                  class="mega-item is-previewing"
+                  data-preview-img="assets/courtyard-pavilion.jpg"
+                  data-preview-alt="Green sports lawn and brick veranda framed by the Shivalik foothills"
+                  data-preview-title="135 kanals to learn and grow."
+                  data-preview-desc="Explore sunlit classrooms, 7 dedicated labs, the reading room, and open lawns set beneath the Shivalik foothills."
+                  data-preview-href="#campus"
+                >
+                  <div class="mega-item-copy">
+                    <span class="mega-item-title">Facilities</span>
+                    <span class="mega-item-desc">Classrooms, labs, library, and open playing fields</span>
+                  </div>
+                  <svg class="mega-item-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+
+                <a
+                  href="#campus"
+                  class="mega-item"
+                  data-preview-img="assets/library-atelier.jpg"
+                  data-preview-alt="Sunlit arched reading room with teak bookshelves at S.D. City Public School"
+                  data-preview-title="Inside everyday campus life."
+                  data-preview-desc="Step inside the academic quadrangle, shaded verandas, library, and studios where school life unfolds."
+                  data-preview-href="#campus"
+                >
+                  <div class="mega-item-copy">
+                    <span class="mega-item-title">Gallery</span>
+                    <span class="mega-item-desc">See what everyday learning looks like on campus</span>
+                  </div>
+                  <svg class="mega-item-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+
+                <a
+                  href="#updates"
+                  class="mega-item"
+                  data-preview-img="assets/hero-campus.jpg"
+                  data-preview-alt="Sandstone arches and reflecting court at S.D. City Public School"
+                  data-preview-title="Assemblies, fetes &amp; calendars."
+                  data-preview-desc="Stay up to date with notices, circulars, celebrations, and upcoming schedules from the Adamwal campus."
+                  data-preview-href="#updates"
+                >
+                  <div class="mega-item-copy">
+                    <span class="mega-item-title">Events</span>
+                    <span class="mega-item-desc">Notices, annual fetes, and sessions for parents</span>
+                  </div>
+                  <svg class="mega-item-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="mega-menu-feature">
+                <a href="#campus" class="mega-feature-card" id="lifePreviewCard">
+                  <div class="mega-feature-media">
+                    <img
+                      src="assets/courtyard-pavilion.jpg"
+                      alt="Green sports lawn and brick veranda framed by the Shivalik foothills"
+                      id="lifePreviewImg"
+                      loading="eager"
+                    />
+                  </div>
+                  <span class="mega-feature-title">
+                    <span id="lifePreviewTitle">135 kanals to learn and grow.</span>
+                    <svg class="mega-feature-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <p class="mega-feature-desc" id="lifePreviewDesc">
+                    Explore sunlit classrooms, 7 dedicated labs, the reading room, and open lawns set beneath the Shivalik foothills.
+                  </p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-dropdown" id="cbseDropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger"
+            id="cbseDropdownBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="cbseDropdownMenu"
+          >
+            <span>CBSE Corner</span>
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="cbseDropdownMenu" aria-label="CBSE Corner submenu">
+            <div class="mega-menu-grid">
+              <div class="mega-menu-list">
+                <button
+                  type="button"
+                  class="mega-item is-previewing"
+                  data-modal-trigger="cbseModal"
+                  data-preview-img="assets/hero-campus.jpg"
+                  data-preview-alt="Sandstone arches and reflecting court at S.D. City Public School"
+                  data-preview-title="Official disclosure records."
+                  data-preview-desc="Review CBSE Affiliation 1630882, school code 20858, trust registration, and official safety certificates."
+                  data-preview-modal="cbseModal"
+                >
+                  <div class="mega-item-copy">
+                    <span class="mega-item-title">Mandatory Public Disclosure</span>
+                    <span class="mega-item-desc">Affiliation, safety &amp; governance records</span>
+                  </div>
+                  <svg class="mega-item-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+
+                <a
+                  href="https://sdcpschool.in/certi/Academic%20Calender.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mega-item"
+                  data-preview-img="assets/courtyard-pavilion.jpg"
+                  data-preview-alt="Green sports lawn and brick veranda framed by the Shivalik foothills"
+                  data-preview-title="Session schedule &amp; key dates."
+                  data-preview-desc="Plan ahead with the annual academic calendar, term breaks, assemblies, and parent-teacher dialogues."
+                  data-preview-href="https://sdcpschool.in/certi/Academic%20Calender.pdf"
+                  data-preview-external="true"
+                >
+                  <div class="mega-item-copy">
+                    <span class="mega-item-title">Activity Calendar</span>
+                    <span class="mega-item-desc">Academic terms, holidays &amp; school events</span>
+                  </div>
+                  <svg class="mega-item-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+
+                <button
+                  type="button"
+                  class="mega-item"
+                  data-modal-trigger="cbseModal"
+                  data-preview-img="assets/library-atelier.jpg"
+                  data-preview-alt="Sunlit arched reading room with teak bookshelves at S.D. City Public School"
+                  data-preview-title="Transfer certificate records."
+                  data-preview-desc="Contact the Adamwal administrative office for issued Transfer Certificate verification and documentation."
+                  data-preview-modal="cbseModal"
+                >
+                  <div class="mega-item-copy">
+                    <span class="mega-item-title">TC</span>
+                    <span class="mega-item-desc">Transfer Certificate desk &amp; verification</span>
+                  </div>
+                  <svg class="mega-item-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="mega-item"
+                  data-modal-trigger="cbseModal"
+                  data-preview-img="assets/science-atelier.jpg"
+                  data-preview-alt="Bright travertine science benches and modern lab equipment at S.D. City Public School"
+                  data-preview-title="A year in academic review."
+                  data-preview-desc="Explore highlights from board outcomes, co-curricular achievements, faculty growth, and campus initiatives."
+                  data-preview-modal="cbseModal"
+                >
+                  <div class="mega-item-copy">
+                    <span class="mega-item-title">Annual Report</span>
+                    <span class="mega-item-desc">Yearly milestones, results &amp; campus growth</span>
+                  </div>
+                  <svg class="mega-item-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="mega-item"
+                  data-modal-trigger="cbseModal"
+                  data-preview-img="assets/hero-campus.jpg"
+                  data-preview-alt="Sandstone arches and reflecting court at S.D. City Public School"
+                  data-preview-title="95 educators, 1:28 ratio."
+                  data-preview-desc="Attentive mentorship across 75 daylit classrooms from Pre-Nursery through Senior Secondary."
+                  data-preview-modal="cbseModal"
+                >
+                  <div class="mega-item-copy">
+                    <span class="mega-item-title">Student Strength</span>
+                    <span class="mega-item-desc">Class-wise enrolment &amp; mentoring ratio</span>
+                  </div>
+                  <svg class="mega-item-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="mega-menu-feature">
+                <a href="#cbseModal" class="mega-feature-card" data-modal-link="cbseModal">
+                  <div class="mega-feature-media">
+                    <img
+                      src="assets/hero-campus.jpg"
+                      alt="Sandstone arches and reflecting court at S.D. City Public School"
+                      data-preview-slot="img"
+                      loading="eager"
+                    />
+                  </div>
+                  <span class="mega-feature-title">
+                    <span data-preview-slot="title">Official disclosure records.</span>
+                    <svg class="mega-feature-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <p class="mega-feature-desc" data-preview-slot="desc">
+                    Review CBSE Affiliation 1630882, school code 20858, trust registration, and official safety certificates.
+                  </p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </nav>
 
       <div class="header-actions">
-        <a href="#admissions" class="btn btn--nav">Enquire</a>
+        <a href="#admissions" class="btn btn--nav">Admissions</a>
       </div>
 
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
@@ -191,14 +424,51 @@
       <button type="button" class="mobile-close" id="mobileCloseBtn">Close</button>
     </div>
     <nav class="mobile-nav-list" aria-label="Mobile navigation">
-      <a href="#heritage" class="mobile-nav-link">Heritage</a>
-      <a href="#academics" class="mobile-nav-link">Academics</a>
-      <a href="#campus" class="mobile-nav-link">Campus</a>
-      <a href="#updates" class="mobile-nav-link">Updates</a>
+      <a href="#top" class="mobile-nav-link">Home</a>
+      <a href="#heritage" class="mobile-nav-link">About Us</a>
+      <div class="mobile-nav-group" id="mobileLifeGroup">
+        <button
+          type="button"
+          class="mobile-nav-link mobile-nav-toggle"
+          id="mobileLifeBtn"
+          aria-expanded="false"
+          aria-controls="mobileLifeSubnav"
+        >
+          <span>Life at S.D.</span>
+          <svg class="mobile-nav-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="mobile-subnav" id="mobileLifeSubnav" hidden>
+          <a href="#campus" class="mobile-subnav-link">Facilities</a>
+          <a href="#campus" class="mobile-subnav-link">Gallery</a>
+          <a href="#updates" class="mobile-subnav-link">Events</a>
+        </div>
+      </div>
+      <div class="mobile-nav-group" id="mobileCbseGroup">
+        <button
+          type="button"
+          class="mobile-nav-link mobile-nav-toggle"
+          id="mobileCbseToggleBtn"
+          aria-expanded="false"
+          aria-controls="mobileCbseSubnav"
+        >
+          <span>CBSE Corner</span>
+          <svg class="mobile-nav-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="mobile-subnav" id="mobileCbseSubnav" hidden>
+          <button type="button" class="mobile-subnav-link mobile-subnav-btn" id="mobileCbseBtn">Mandatory Public Disclosure</button>
+          <a href="https://sdcpschool.in/certi/Academic%20Calender.pdf" target="_blank" rel="noopener noreferrer" class="mobile-subnav-link">Activity Calendar</a>
+          <button type="button" class="mobile-subnav-link mobile-subnav-btn" data-modal-trigger="cbseModal">TC</button>
+          <button type="button" class="mobile-subnav-link mobile-subnav-btn" data-modal-trigger="cbseModal">Annual Report</button>
+          <button type="button" class="mobile-subnav-link mobile-subnav-btn" data-modal-trigger="cbseModal">Student Strength</button>
+        </div>
+      </div>
       <a href="#admissions" class="mobile-nav-link">Admissions</a>
     </nav>
     <div class="mobile-drawer-foot">
-      <button type="button" class="text-link text-link--light" id="mobileCbseBtn">CBSE Mandatory Disclosure</button>
       <p class="mobile-drawer-meta">Chintpurni Road, Adamwal, Hoshiarpur</p>
       <p class="mobile-drawer-meta">+91 62397 45592</p>
     </div>

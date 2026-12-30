@@ -228,8 +228,9 @@
   const header = document.getElementById('siteHeader');
   const progressBar = document.getElementById('scrollProgress');
   const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link'));
-  const sections = navLinks
-    .map(link => document.querySelector(link.getAttribute('href')))
+  const sectionIds = ['heritage', 'campus', 'updates', 'admissions'];
+  const sections = sectionIds
+    .map(id => document.getElementById(id))
     .filter(Boolean);
 
   function onScroll() {
@@ -242,11 +243,15 @@
     }
 
     if (header) {
+      const fadeStart = 16;
+      const fadeEnd = 160;
+      const progress = Math.min(1, Math.max(0, (scrollTop - fadeStart) / (fadeEnd - fadeStart)));
+      header.style.setProperty('--header-scroll', progress.toFixed(3));
       header.classList.toggle('is-scrolled', scrollTop > 24);
     }
 
     // Active section highlight
-    let currentId = '';
+    let currentId = 'top';
     for (const sec of sections) {
       const rect = sec.getBoundingClientRect();
       if (rect.top <= 160) {
@@ -255,13 +260,270 @@
     }
 
     navLinks.forEach(link => {
-      const href = link.getAttribute('href').replace('#', '');
-      link.classList.toggle('is-active', href === currentId);
+      const single = link.dataset.navSection;
+      const group = link.dataset.navSections ? link.dataset.navSections.split(' ') : null;
+      if (single) {
+        link.classList.toggle('is-active', single === currentId);
+      } else if (group) {
+        link.classList.toggle('is-active', group.includes(currentId));
+      }
     });
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* Desktop Mega Dropdowns — Life at S.D. & CBSE Corner */
+  const DROPDOWN_CLOSE_DELAY_MS = 300;
+  const dropdownControllers = [];
+
+  function closeAllDropdowns(except = null) {
+    dropdownControllers.forEach(ctrl => {
+      if (ctrl !== except) ctrl.setOpen(false);
+    });
+  }
+
+  function initHeaderDropdown(container) {
+    const trigger = container?.querySelector('.nav-dropdown-trigger');
+    const menu = container?.querySelector('.nav-dropdown-menu');
+    if (!container || !trigger || !menu) return null;
+
+    const rowItems = Array.from(menu.querySelectorAll('.mega-item'));
+    const previewCard = menu.querySelector('.mega-feature-card');
+    const previewImg = previewCard?.querySelector('[data-preview-slot="img"]') || previewCard?.querySelector('img');
+    const previewTitle = previewCard?.querySelector('[data-preview-slot="title"]') || previewCard?.querySelector('#lifePreviewTitle');
+    const previewDesc = previewCard?.querySelector('[data-preview-slot="desc"]') || previewCard?.querySelector('#lifePreviewDesc');
+    const items = previewCard ? [...rowItems, previewCard] : rowItems;
+
+    let closeTimer = null;
+    let pinned = false;
+    let hoverOpenedAt = 0;
+    let lastPointer = { x: -1, y: -1 };
+
+    function updatePreview(item) {
+      if (!item || !previewCard || !item.dataset.previewImg) return;
+      const { previewImg: src, previewAlt, previewTitle: title, previewDesc: desc, previewHref, previewExternal, previewModal } = item.dataset;
+      rowItems.forEach(el => el.classList.toggle('is-previewing', el === item));
+      if (previewImg && previewImg.getAttribute('src') !== src) {
+        previewImg.src = src;
+        previewImg.alt = previewAlt || '';
+      }
+      if (title && previewTitle) previewTitle.textContent = title;
+      if (desc && previewDesc) previewDesc.textContent = desc;
+      if (previewModal) {
+        previewCard.setAttribute('href', `#${previewModal}`);
+        previewCard.dataset.modalLink = previewModal;
+        previewCard.removeAttribute('target');
+        previewCard.removeAttribute('rel');
+      } else if (previewHref) {
+        previewCard.setAttribute('href', previewHref);
+        delete previewCard.dataset.modalLink;
+        if (previewExternal === 'true') {
+          previewCard.setAttribute('target', '_blank');
+          previewCard.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          previewCard.removeAttribute('target');
+          previewCard.removeAttribute('rel');
+        }
+      }
+    }
+
+    function cancelClose() {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    }
+
+    function isPointInSafeZone(x, y) {
+      if (x < 0 || y < 0) return false;
+      const btn = trigger.getBoundingClientRect();
+      const panel = menu.getBoundingClientRect();
+
+      // Cursor on or directly around the trigger button
+      if (
+        x >= btn.left - 10 &&
+        x <= btn.right + 10 &&
+        y >= btn.top - 10 &&
+        y <= btn.bottom + 12
+      ) {
+        return true;
+      }
+
+      if (!container.classList.contains('is-open')) {
+        return false;
+      }
+
+      // Cursor on or within a 14px cushion of the floating dropdown card
+      if (
+        x >= panel.left - 14 &&
+        x <= panel.right + 14 &&
+        y >= panel.top - 8 &&
+        y <= panel.bottom + 14
+      ) {
+        return true;
+      }
+
+      // Diagonal corridor strictly below the header links between button bottom and menu top
+      if (
+        y >= btn.bottom &&
+        y <= panel.top &&
+        x >= Math.min(btn.left - 12, panel.left) &&
+        x <= Math.max(btn.right + 12, panel.right)
+      ) {
+        return true;
+      }
+
+      return false;
+    }
+
+    function isCursorOver() {
+      if (trigger.matches(':hover') || menu.matches(':hover')) {
+        return true;
+      }
+      return isPointInSafeZone(lastPointer.x, lastPointer.y);
+    }
+
+    function setOpen(open, { isPinned = false } = {}) {
+      cancelClose();
+      if (open) closeAllDropdowns(controller);
+      pinned = open ? isPinned : false;
+      container.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+
+    function scheduleClose(delay = DROPDOWN_CLOSE_DELAY_MS, { forceRestart = false } = {}) {
+      if (pinned) return;
+      if (closeTimer && !forceRestart) return;
+      cancelClose();
+      closeTimer = window.setTimeout(() => {
+        closeTimer = null;
+        if (pinned) return;
+        if (isCursorOver()) return;
+        setOpen(false);
+      }, delay);
+    }
+
+    const controller = {
+      container,
+      trigger,
+      setOpen,
+      scheduleClose,
+      isPinned: () => pinned,
+      isOpen: () => container.classList.contains('is-open')
+    };
+
+    trigger.addEventListener('pointerenter', () => {
+      cancelClose();
+      if (!controller.isOpen()) {
+        hoverOpenedAt = performance.now();
+        setOpen(true, { isPinned: false });
+      }
+    });
+
+    menu.addEventListener('pointerenter', cancelClose);
+
+    // Single source of truth for staying open across trigger <-> menu transitions
+    document.addEventListener('pointermove', e => {
+      lastPointer = { x: e.clientX, y: e.clientY };
+      if (!controller.isOpen() || pinned) return;
+      if (isPointInSafeZone(e.clientX, e.clientY)) {
+        cancelClose();
+      } else {
+        scheduleClose();
+      }
+    }, { passive: true });
+
+    document.documentElement.addEventListener('pointerleave', () => {
+      lastPointer = { x: -1, y: -1 };
+      if (controller.isOpen() && !pinned) {
+        scheduleClose();
+      }
+    });
+
+    trigger.addEventListener('click', () => {
+      const openedJustByHover =
+        controller.isOpen() && !pinned && (performance.now() - hoverOpenedAt < 600);
+      if (!controller.isOpen() || openedJustByHover) {
+        setOpen(true, { isPinned: true });
+      } else {
+        setOpen(false);
+      }
+    });
+
+    trigger.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setOpen(true, { isPinned: true });
+        items[0]?.focus();
+      }
+    });
+
+    rowItems.forEach(item => {
+      item.addEventListener('mouseenter', () => updatePreview(item));
+      item.addEventListener('focus', () => updatePreview(item));
+    });
+
+    if (previewCard) {
+      previewCard.addEventListener('click', e => {
+        const modalId = previewCard.dataset.modalLink;
+        if (modalId) {
+          e.preventDefault();
+          setOpen(false);
+          openModal(document.getElementById(modalId));
+        }
+      });
+    }
+
+    items.forEach((item, idx) => {
+      item.addEventListener('click', () => setOpen(false));
+      item.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          items[(idx + 1) % items.length]?.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (idx === 0) {
+            trigger.focus();
+          } else {
+            items[idx - 1]?.focus();
+          }
+        }
+      });
+    });
+
+    container.addEventListener('focusout', e => {
+      if (!container.contains(e.relatedTarget)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('click', e => {
+      if (!container.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    dropdownControllers.push(controller);
+    return controller;
+  }
+
+  // Initialize every header dropdown with the same shared component controller
+  document.querySelectorAll('.site-header .nav-dropdown').forEach(initHeaderDropdown);
+
+  // Moving horizontally to a non-dropdown header link closes any unpinned dropdown crisply
+  const nonDropdownNavItems = Array.from(
+    document.querySelectorAll('.site-header .nav-link:not(.nav-dropdown-trigger), .site-header .btn--nav')
+  );
+  nonDropdownNavItems.forEach(el => {
+    el.addEventListener('pointerenter', () => {
+      dropdownControllers.forEach(ctrl => {
+        if (!ctrl.isPinned() && ctrl.isOpen()) {
+          ctrl.scheduleClose(140, { forceRestart: true });
+        }
+      });
+    });
+  });
 
   /* -----------------------------------------------------------------------
      2. IntersectionObserver Reveal Animations
@@ -290,7 +552,14 @@
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileCloseBtn = document.getElementById('mobileCloseBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
-  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+  const mobileNavLinks = document.querySelectorAll('a.mobile-nav-link, .mobile-subnav-link');
+  const mobileLifeGroup = document.getElementById('mobileLifeGroup');
+  const mobileLifeBtn = document.getElementById('mobileLifeBtn');
+  const mobileLifeSubnav = document.getElementById('mobileLifeSubnav');
+
+  const mobileCbseGroup = document.getElementById('mobileCbseGroup');
+  const mobileCbseToggleBtn = document.getElementById('mobileCbseToggleBtn');
+  const mobileCbseSubnav = document.getElementById('mobileCbseSubnav');
 
   function setDrawer(open) {
     if (!mobileDrawer) return;
@@ -300,9 +569,28 @@
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
+  function setMobileGroup(group, btn, subnav, open) {
+    if (!group || !btn || !subnav) return;
+    group.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    subnav.hidden = !open;
+  }
+
   mobileMenuBtn?.addEventListener('click', () => setDrawer(true));
   mobileCloseBtn?.addEventListener('click', () => setDrawer(false));
-  mobileNavLinks.forEach(link => link.addEventListener('click', () => setDrawer(false)));
+  mobileLifeBtn?.addEventListener('click', () => {
+    const isOpen = mobileLifeGroup?.classList.contains('is-open');
+    setMobileGroup(mobileLifeGroup, mobileLifeBtn, mobileLifeSubnav, !isOpen);
+  });
+  mobileCbseToggleBtn?.addEventListener('click', () => {
+    const isOpen = mobileCbseGroup?.classList.contains('is-open');
+    setMobileGroup(mobileCbseGroup, mobileCbseToggleBtn, mobileCbseSubnav, !isOpen);
+  });
+  mobileNavLinks.forEach(link => link.addEventListener('click', () => {
+    setMobileGroup(mobileLifeGroup, mobileLifeBtn, mobileLifeSubnav, false);
+    setMobileGroup(mobileCbseGroup, mobileCbseToggleBtn, mobileCbseSubnav, false);
+    setDrawer(false);
+  }));
 
   /* -----------------------------------------------------------------------
      4. Monograph Era Tabs (1890 / 135 / 2008 / 2027)
@@ -473,6 +761,7 @@
 
   document.querySelectorAll('[data-modal-trigger]').forEach(btn => {
     btn.addEventListener('click', () => {
+      setDrawer(false);
       const target = document.getElementById(btn.dataset.modalTrigger);
       openModal(target);
     });
@@ -491,6 +780,11 @@
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+      const activeCtrl = dropdownControllers.find(ctrl =>
+        ctrl.container.contains(document.activeElement)
+      );
+      closeAllDropdowns();
+      activeCtrl?.trigger?.focus();
       closeAllModals();
       setDrawer(false);
     }
