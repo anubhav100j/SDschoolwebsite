@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us and School History | S.D. City Public School</title>
+  <meta name="description" content="Read the history of S.D. City Public School, from the founding of Shri Sanatan Dharam Sabha in Hoshiarpur in 1890 to the school at Adamwal today." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%230F2119'/%3E%3Cpath d='M24 6L38 13V25C38 33.4 31.8 39.4 24 42C16.2 39.4 10 33.4 10 25V13L24 6Z' stroke='%23C8A870' stroke-width='2' fill='none'/%3E%3Cpath d='M24 15V30M18.5 22C18.5 18.8 21 16.5 24 16.5C27 16.5 29.5 18.8 29.5 22' stroke='%23F6F5F1' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="about.css" />
+  <script src="app.js" defer></script>
+</head>
+<body class="about-page">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="S.D. City Public School Home">
+        <svg class="brand-crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 4L40 12V25C40 34.4 33.1 41.2 24 44C14.9 41.2 8 34.4 8 25V12L24 4Z" stroke="currentColor" stroke-width="1.5" />
+          <path d="M24 9L35 14.5V24.5C35 31.3 30.2 36.4 24 38.7C17.8 36.4 13 31.3 13 24.5V14.5L24 9Z" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+          <path d="M24 15V31M18 22C18 18.6 20.7 16 24 16C27.3 16 30 18.6 30 22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="24" cy="31" r="1.6" fill="currentColor" />
+        </svg>
+        <span class="brand-name">S.D. City Public School</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link is-active" aria-current="page">About Us</a>
+        <a href="./#academics" class="nav-link">Academics</a>
+        <a href="./#campus" class="nav-link">Campus</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./#admissions" class="btn btn--nav">Admissions</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <span class="mobile-drawer-brand">S.D. City Public School</span>
+      <button type="button" class="mobile-close" id="mobileCloseBtn">Close</button>
+    </div>
+    <nav class="mobile-nav-list" aria-label="Mobile navigation">
+      <a href="./" class="mobile-nav-link">Home</a>
+      <a href="about.html" class="mobile-nav-link" aria-current="page">About Us</a>
+      <a href="./#academics" class="mobile-nav-link">Academics</a>
+      <a href="./#campus" class="mobile-nav-link">Campus</a>
+      <a href="./#admissions" class="mobile-nav-link">Admissions</a>
+    </nav>
+  </aside>
+
+  <main class="history-book">
+    <article class="history-paper" aria-labelledby="school-history">
+      <header class="history-title">
+        <div>
+          <p class="history-place">Hoshiarpur, Punjab</p>
+          <h1 id="school-history">School <em>history</em></h1>
+          <p class="history-standfirst">From the founding of Shri Sanatan Dharam Sabha in 1890 to the school in Adamwal today.</p>
+        </div>
+        <img class="history-illustration" src="assets/history-peepal.webp" width="600" height="900" alt="" />
+      </header>
+
+      <div class="history-reading">
+        <nav class="history-contents" aria-labelledby="history-contents-title">
+          <h2 id="history-contents-title">Contents</h2>
+          <ol>
+            <li><a href="#founding"><span>1890</span>The Sabha’s beginnings</a></li>
+            <li><a href="#land-endowment"><span>Adamwal</span>The gift of land</a></li>
+            <li><a href="#first-session"><span>2008–09</span>The first school year</a></li>
+            <li><a href="#school-today"><span>Today</span>Teaching and campus life</a></li>
+          </ol>
+        </nav>
+
+        <div class="history-chapters">
+          <section class="history-chapter" id="founding" aria-labelledby="founding-title">
+            <p class="history-era"><time datetime="1890">1890</time></p>
+            <h2 id="founding-title">The founding of the Sabha</h2>
+            <p class="history-text history-opening">Founded in 1890 as the oldest educational organization in Hoshiarpur, the Sabha began with a clear promise: to cultivate intellect anchored in Indian cultural traditions. Guided by visionaries including Sh. Lakshman Dass Sud, Pt. Lal Ji Ram, Lala Anant Ram Khullar, and Sh. Dwarka Das Sud, the trust grew into a Sanskrit College and premier senior secondary institutions.</p>
+            <p class="history-text">The Sabha runs two senior secondary schools, one for boys and one for girls.</p>
+            <dl class="history-facts">
+              <div><dt>Founding trust</dt><dd>Shri Sanatan Dharam Sabha (Regd.)</dd></div>
+              <div><dt>Year established</dt><dd>1890, Hoshiarpur</dd></div>
+              <div><dt>Core ethos</dt><dd>Culture, integrity, and service</dd></div>
+            </dl>
+          </section>
+
+          <section class="history-chapter" id="land-endowment" aria-labelledby="land-endowment-title">
+            <p class="history-era">Adamwal</p>
+            <h2 id="land-endowment-title">Smt. Koklan Devi Sood’s gift of land</h2>
+            <p class="history-text">Remembered for her tranquility and generosity, Late Smt. Koklan Devi Sood donated 135 kanals of ancestral land along Chintpurni Road at Adamwal. Her gift made possible an expansive, unhurried green campus with natural light, shaded verandas, and open playing fields.</p>
+            <dl class="history-facts">
+              <div><dt>Land endowment</dt><dd>135 kanals (54,683 sq. m.)</dd></div>
+              <div><dt>Patron donor</dt><dd>Late Smt. Koklan Devi Sood</dd></div>
+              <div><dt>Location</dt><dd>Chintpurni Road, Adamwal</dd></div>
+            </dl>
+          </section>
+
+          <section class="history-chapter" id="first-session" aria-labelledby="first-session-title">
+            <p class="history-era">2008–09</p>
+            <h2 id="first-session-title">The first school year</h2>
+            <p class="history-text">With registration opening on <time datetime="2007-11-20">20 November 2007</time> and the first academic session beginning in 2008–09, S.D. City Public School launched as an English-medium institution connecting enduring values with NCERT-aligned experiential inquiry, close faculty mentorship, and cultural life.</p>
+            <dl class="history-facts">
+              <div><dt>First session</dt><dd>2008–09</dd></div>
+              <div><dt>CBSE affiliation</dt><dd>1630882 (School code 20858)</dd></div>
+              <div><dt>Medium</dt><dd>Co-educational English medium</dd></div>
+            </dl>
+          </section>
+
+          <section class="history-chapter" id="school-today" aria-labelledby="school-today-title">
+            <p class="history-era">Today</p>
+            <h2 id="school-today-title">The school today</h2>
+            <p class="history-text">The school’s motto is <em>From Good to Great</em>. It selects teachers for their teaching skills, subject expertise and commitment to students.</p>
+            <p class="history-text">Today, the school unites 75 classrooms, 7 dedicated laboratories, digital teaching tools, personality development seminars, and disciplined athletics within an intimate 1:28 teacher-student mentoring ratio. Scholars graduate with strong board results and calm civic responsibility.</p>
+            <dl class="history-facts">
+              <div><dt>Faculty strength</dt><dd>95 educators (1:28 ratio)</dd></div>
+              <div><dt>Principal</dt><dd>Ms. Anita Saini, M.A., M.Ed.</dd></div>
+              <div><dt>Affiliation valid till</dt><dd>2030</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+
+      <div class="history-next">
+        <a href="./#campus" class="text-link">Explore the campus <span aria-hidden="true">→</span></a>
+        <a href="./#academics" class="text-link">See how we teach <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer history-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 S.D. City Public School, Hoshiarpur.</span>
+        <a href="./">School homepage <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

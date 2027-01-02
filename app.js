@@ -226,12 +226,97 @@
      1. Scroll Progress Hairline & Sticky Header Elevation
      ----------------------------------------------------------------------- */
   const header = document.getElementById('siteHeader');
+  const heroTitle = document.getElementById('hero-title');
+  const heroFadeHost = heroTitle ? heroTitle.closest('.hero-copy') || heroTitle : null;
+  const heritageHeading = document.querySelector('#heritage .heritage-intro h2');
+  const heritageTitleInner = heritageHeading
+    ? heritageHeading.querySelector('.heritage-title-inner')
+    : null;
   const progressBar = document.getElementById('scrollProgress');
   const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link'));
-  const sectionIds = ['heritage', 'campus', 'updates', 'admissions'];
+  const sectionIds = ['campus', 'updates', 'admissions'];
   const sections = sectionIds
     .map(id => document.getElementById(id))
     .filter(Boolean);
+
+  /* Opening Motion: Reversible Hero Fade (H1 + CTA) + One-Time Heritage Rise */
+  const heroMotionMq = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  let openingMotionRafId = null;
+  let heritageArrived = false;
+
+  function clearOpeningMotion() {
+    if (openingMotionRafId !== null) {
+      window.cancelAnimationFrame(openingMotionRafId);
+      openingMotionRafId = null;
+    }
+    if (heroFadeHost) {
+      heroFadeHost.style.removeProperty('--hero-title-opacity');
+    }
+    if (heritageTitleInner) {
+      heritageTitleInner.classList.remove('is-arriving');
+      heritageArrived = true;
+    }
+  }
+
+  function updateOpeningMotion() {
+    openingMotionRafId = null;
+    if (!heroMotionMq.matches) {
+      clearOpeningMotion();
+      return;
+    }
+
+    // Read all layout geometry before writing styles
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const viewportHeight = document.documentElement.clientHeight;
+    const headerRect = header ? header.getBoundingClientRect() : null;
+    const titleRect = heroTitle ? heroTitle.getBoundingClientRect() : null;
+    const heritageRect = heritageHeading ? heritageHeading.getBoundingClientRect() : null;
+
+    // 1. Reversible scroll-linked hero headline & visit button fade
+    if (heroFadeHost && heroTitle && headerRect && titleRect && heritageRect) {
+      const headerViewportBottom = headerRect.bottom;
+      const titleDocumentTop = titleRect.top + scrollY;
+      const titleDocumentBottom = titleRect.bottom + scrollY;
+      const heritageHeadingDocumentTop = heritageRect.top + scrollY;
+
+      const start = Math.max(
+        0,
+        heritageHeadingDocumentTop - viewportHeight,
+        titleDocumentBottom - viewportHeight + 48
+      );
+      const fadeDistance = Math.min(150, Math.max(96, viewportHeight * 0.15));
+      const end = Math.min(start + fadeDistance, titleDocumentTop - headerViewportBottom);
+
+      if (end - start < 72 || scrollY <= 0) {
+        heroFadeHost.style.setProperty('--hero-title-opacity', '1');
+      } else {
+        const progress = Math.min(1, Math.max(0, (scrollY - start) / (end - start)));
+        const opacity = 1 - progress * progress * (3 - 2 * progress);
+        heroFadeHost.style.setProperty('--hero-title-opacity', opacity.toFixed(4));
+      }
+    } else if (heroFadeHost) {
+      heroFadeHost.style.removeProperty('--hero-title-opacity');
+    }
+
+    // 2. One-time Heritage heading rise (independent of hero short-window fallback)
+    if (heritageTitleInner && !heritageArrived && heritageRect && headerRect) {
+      const enteredViewport = heritageRect.top <= viewportHeight - 16;
+      const visibleBelowHeader = heritageRect.bottom > headerRect.bottom;
+      if (enteredViewport && visibleBelowHeader) {
+        heritageArrived = true;
+        heritageTitleInner.classList.add('is-arriving');
+      }
+    }
+  }
+
+  function scheduleOpeningMotion() {
+    if (!heroMotionMq.matches) {
+      clearOpeningMotion();
+      return;
+    }
+    if (openingMotionRafId !== null) return;
+    openingMotionRafId = window.requestAnimationFrame(updateOpeningMotion);
+  }
 
   function onScroll() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -249,6 +334,8 @@
       header.style.setProperty('--header-scroll', progress.toFixed(3));
       header.classList.toggle('is-scrolled', scrollTop > 24);
     }
+
+    scheduleOpeningMotion();
 
     // Active section highlight
     let currentId = 'top';
@@ -270,7 +357,20 @@
     });
   }
 
+  const onMotionPrefChange = () => scheduleOpeningMotion();
+  if (typeof heroMotionMq.addEventListener === 'function') {
+    heroMotionMq.addEventListener('change', onMotionPrefChange);
+  } else if (typeof heroMotionMq.addListener === 'function') {
+    heroMotionMq.addListener(onMotionPrefChange);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleOpeningMotion).catch(() => {});
+  }
+
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', scheduleOpeningMotion, { passive: true });
+  window.addEventListener('pageshow', scheduleOpeningMotion);
   onScroll();
 
   /* Desktop Mega Dropdowns — Life at S.D. & CBSE Corner */
@@ -593,46 +693,74 @@
   }));
 
   /* -----------------------------------------------------------------------
-     4. Monograph Era Tabs (1890 / 135 / 2008 / 2027)
+     Student scene depth — fine pointers only, with motion preference support
      ----------------------------------------------------------------------- */
-  const eraTabs = document.querySelectorAll('.era-tab');
-  const eraContents = document.querySelectorAll('.era-content');
+  const sceneMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
-  eraTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.era;
+  document.querySelectorAll('.student-scene').forEach(scene => {
+    scene.addEventListener('pointermove', event => {
+      if (!sceneMotion.matches || event.pointerType === 'touch') return;
 
-      eraTabs.forEach(t => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
+      const bounds = scene.getBoundingClientRect();
+      const x = 2 * (event.clientX - bounds.left) / bounds.width - 1;
+      const y = 2 * (event.clientY - bounds.top) / bounds.height - 1;
 
-      eraContents.forEach(panel => {
-        panel.classList.toggle('is-active', panel.id === `era-${target}`);
-      });
+      scene.style.setProperty('--scene-x', x.toFixed(3));
+      scene.style.setProperty('--scene-y', y.toFixed(3));
+    }, { passive: true });
+
+    scene.addEventListener('pointerleave', () => {
+      scene.style.removeProperty('--scene-x');
+      scene.style.removeProperty('--scene-y');
     });
   });
 
   /* -----------------------------------------------------------------------
-     5. Academic Wings Switcher
+     4. Academic Wings Switcher
      ----------------------------------------------------------------------- */
-  const wingBtns = document.querySelectorAll('.wing-btn');
+  const wingBtns = Array.from(document.querySelectorAll('.wing-btn'));
   const wingDetails = document.querySelectorAll('.wing-detail');
 
-  wingBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.wing;
+  function selectWing(button) {
+    const panelId = button.getAttribute('aria-controls');
 
-      wingBtns.forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
+    wingBtns.forEach(tab => {
+      const active = tab === button;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
 
-      wingDetails.forEach(panel => {
-        panel.classList.toggle('is-active', panel.id === `wing-${target}`);
-      });
+    wingDetails.forEach(panel => {
+      panel.classList.toggle('is-active', panel.id === panelId);
+    });
+  }
+
+  wingBtns.forEach((button, index) => {
+    button.addEventListener('click', () => selectWing(button));
+    button.addEventListener('keydown', event => {
+      let nextIndex;
+      switch (event.key) {
+        case 'ArrowLeft':
+          nextIndex = (index + wingBtns.length - 1) % wingBtns.length;
+          break;
+        case 'ArrowRight':
+          nextIndex = (index + 1) % wingBtns.length;
+          break;
+        case 'Home':
+          nextIndex = 0;
+          break;
+        case 'End':
+          nextIndex = wingBtns.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      event.preventDefault();
+      const nextTab = wingBtns[nextIndex];
+      selectWing(nextTab);
+      nextTab.focus();
     });
   });
 
@@ -734,7 +862,7 @@
     openModal(spaceModal);
   }
 
-  document.querySelectorAll('.space-card').forEach(card => {
+  document.querySelectorAll('.space-item').forEach(card => {
     card.addEventListener('click', () => showSpace(card.dataset.space));
     card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {

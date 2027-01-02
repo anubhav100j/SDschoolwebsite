@@ -167,7 +167,7 @@
 
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="#top" class="nav-link is-active" data-nav-section="top">Home</a>
-        <a href="#heritage" class="nav-link" data-nav-section="heritage">About Us</a>
+        <a href="about.html" class="nav-link">About Us</a>
         <div class="nav-dropdown" id="lifeDropdown">
           <button
             type="button"
@@ -425,7 +425,7 @@
     </div>
     <nav class="mobile-nav-list" aria-label="Mobile navigation">
       <a href="#top" class="mobile-nav-link">Home</a>
-      <a href="#heritage" class="mobile-nav-link">About Us</a>
+      <a href="about.html" class="mobile-nav-link">About Us</a>
       <div class="mobile-nav-group" id="mobileLifeGroup">
         <button
           type="button"
@@ -519,161 +519,122 @@
       </section>
 
       <!-- ===================================================================
-           HERITAGE — Asymmetric architectural monograph with interactive chapters
+           WELCOME TO OUR CAMPUS — Campus preview and link to school history
            =================================================================== -->
-      <section class="section" id="heritage">
-        <div class="container">
+      <section class="section" id="heritage" aria-labelledby="welcome-campus-title">
+        <div class="container welcome-container">
           <div class="heritage-intro">
-            <h2 class="section-title">A century of quiet stewardship in Hoshiarpur.</h2>
-            <p class="section-desc">
-              Every courtyard of S.D. City Public School reflects the trust placed in Hoshiarpur's oldest educational society, uniting moral grounding with contemporary academic discipline.
+            <h2 class="section-title" id="welcome-campus-title"><span class="heritage-title-inner">Welcome To Our Campus</span></h2>
+            <p class="body-copy welcome-copy">
+              Shaded verandas, open playing fields, and dedicated spaces for reading and science give students room to learn, play, and explore.
             </p>
           </div>
 
-          <div class="monograph-grid reveal">
-            <figure class="monograph-figure">
+          <div class="welcome-showcase">
+            <div class="welcome-facts">
+              <p class="welcome-size"><span>135</span> kanals</p>
+              <p class="welcome-location">Chintpurni Road<br />Adamwal, Hoshiarpur</p>
+              <a href="#campus" class="welcome-link">
+                <span>Explore the campus gallery</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <figure class="welcome-figure welcome-figure--grounds">
+              <img
+                src="assets/courtyard-pavilion.jpg"
+                width="1344"
+                height="756"
+                alt="Green sports lawn and brick veranda near Shivalik foothills"
+                loading="lazy"
+              />
+              <figcaption class="media-caption">Grounds and veranda</figcaption>
+            </figure>
+            <figure class="welcome-figure welcome-figure--quadrangle">
               <img
                 src="assets/hero-campus.jpg"
+                width="864"
+                height="1152"
                 alt="Sandstone arches and reflecting court at S.D. City Public School"
                 loading="lazy"
               />
-              <figcaption class="media-caption">Academic Quadrangle, Adamwal Estate, Chintpurni Road</figcaption>
+              <figcaption class="media-caption">Academic Quadrangle</figcaption>
             </figure>
-
-            <div class="monograph-story">
-              <div class="era-tabs" role="tablist" aria-label="Historical chapters">
-                <button type="button" class="era-tab is-active" role="tab" aria-selected="true" data-era="1890" id="tab-1890">1890</button>
-                <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="philanthropy" id="tab-philanthropy">135 Kanals</button>
-                <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="2008" id="tab-2008">2008</button>
-                <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="today" id="tab-today">Today</button>
-              </div>
-
-              <div class="era-panel">
-                <article class="era-content is-active" id="era-1890" role="tabpanel" aria-labelledby="tab-1890">
-                  <h3 class="sub-heading">Shri Sanatan Dharam Sabha takes root.</h3>
-                  <p class="body-copy">
-                    Founded in 1890 as the oldest educational organization in Hoshiarpur, the Sabha began with a clear promise: to cultivate intellect anchored in Indian cultural traditions. Guided by visionaries including Sh. Lakshman Dass Sud, Pt. Lal Ji Ram, Lala Anant Ram Khullar, and Sh. Dwarka Das Sud, the trust grew into a Sanskrit College and premier senior secondary institutions.
-                  </p>
-                  <dl class="ledger-pairs">
-                    <div>
-                      <dt>Founding trust</dt>
-                      <dd>Shri Sanatan Dharam Sabha (Regd.)</dd>
-                    </div>
-                    <div>
-                      <dt>Year established</dt>
-                      <dd class="tabular">1890, Hoshiarpur</dd>
-                    </div>
-                    <div>
-                      <dt>Core ethos</dt>
-                      <dd>Culture, integrity, and service</dd>
-                    </div>
-                  </dl>
-                </article>
-
-                <article class="era-content" id="era-philanthropy" role="tabpanel" aria-labelledby="tab-philanthropy">
-                  <h3 class="sub-heading">The endowment of Late Smt. Koklan Devi Sood.</h3>
-                  <p class="body-copy">
-                    Remembered for her tranquility and generosity, Late Smt. Koklan Devi Sood donated 135 kanals of ancestral land along Chintpurni Road at Adamwal. Her gift made possible an expansive, unhurried green campus with natural light, shaded verandas, and open playing fields.
-                  </p>
-                  <dl class="ledger-pairs">
-                    <div>
-                      <dt>Land endowment</dt>
-                      <dd class="tabular">135 kanals (54,683 sq. m.)</dd>
-                    </div>
-                    <div>
-                      <dt>Patron donor</dt>
-                      <dd>Late Smt. Koklan Devi Sood</dd>
-                    </div>
-                    <div>
-                      <dt>Location</dt>
-                      <dd>Chintpurni Road, Adamwal</dd>
-                    </div>
-                  </dl>
-                </article>
-
-                <article class="era-content" id="era-2008" role="tabpanel" aria-labelledby="tab-2008">
-                  <h3 class="sub-heading">Inaugurated for modern co-educational schooling.</h3>
-                  <p class="body-copy">
-                    With registration opening on 20 November 2007 and the first academic session beginning in 2008–09, S.D. City Public School launched as an English-medium institution connecting enduring values with NCERT-aligned experiential inquiry, close faculty mentorship, and cultural life.
-                  </p>
-                  <dl class="ledger-pairs">
-                    <div>
-                      <dt>First session</dt>
-                      <dd class="tabular">2008–09</dd>
-                    </div>
-                    <div>
-                      <dt>CBSE affiliation</dt>
-                      <dd class="tabular">1630882 (School code 20858)</dd>
-                    </div>
-                    <div>
-                      <dt>Medium</dt>
-                      <dd>Co-educational English medium</dd>
-                    </div>
-                  </dl>
-                </article>
-
-                <article class="era-content" id="era-today" role="tabpanel" aria-labelledby="tab-today">
-                  <h3 class="sub-heading">Preparing poised, independent thinkers for the world.</h3>
-                  <p class="body-copy">
-                    Today, the school unites 75 classrooms, 7 dedicated laboratories, digital teaching tools, personality development seminars, and disciplined athletics within an intimate 1:28 teacher-student mentoring ratio. Scholars graduate with strong board results and calm civic responsibility.
-                  </p>
-                  <dl class="ledger-pairs">
-                    <div>
-                      <dt>Faculty strength</dt>
-                      <dd class="tabular">95 educators (1:28 ratio)</dd>
-                    </div>
-                    <div>
-                      <dt>Principal</dt>
-                      <dd>Ms. Anita Saini, M.A., M.Ed.</dd>
-                    </div>
-                    <div>
-                      <dt>Affiliation valid till</dt>
-                      <dd class="tabular">2030</dd>
-                    </div>
-                  </dl>
-                </article>
-              </div>
-            </div>
           </div>
+
+          <a href="about.html#school-history" class="history-entry" id="school-history">
+            <span>Read our school history</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
     </div>
 
     <!-- ===================================================================
-         ACADEMICS — Clean continuum with connected segmented tabs
+         ACADEMICS — Student life and academic wings
          =================================================================== -->
-    <section class="section section--stone" id="academics">
+    <section class="section section--stone" id="academics" aria-labelledby="student-growth-title">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Structured for depth at every stage.</h2>
-          <p class="section-desc">
-            From early wonder in Pre-Nursery to board distinction in Class XII, our CBSE curriculum balances conceptual mastery with rhetoric, music, craft, and athletics.
-          </p>
+        <div class="student-growth-intro">
+          <h2 class="section-title" id="student-growth-title">Growing in and <em>beyond the classroom</em></h2>
+          <div class="student-growth-copy">
+            <p class="section-desc">From Pre-Nursery to Class XII, students learn in classrooms and labs and build confidence and teamwork on the playing field.</p>
+            <a href="#academic-wings" class="text-link student-growth-link">Explore academic wings <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
 
+        <div class="student-scenes" role="group" aria-label="Student activities" aria-describedby="student-scenes-credit">
+          <figure class="student-scene student-scene--study">
+            <div class="student-scene-art">
+              <img src="assets/student-study-cutout.webp" width="1006" height="1200" alt="A student writes in her notebook beside an open textbook." loading="lazy" />
+            </div>
+            <figcaption>Classroom learning</figcaption>
+          </figure>
+          <figure class="student-scene student-scene--cricket">
+            <div class="student-scene-art">
+              <img src="assets/student-cricket-cutout.webp" width="556" height="780" alt="A cricket batter wearing a helmet, gloves and pads holds his bat ready." loading="lazy" />
+            </div>
+            <figcaption>Cricket</figcaption>
+          </figure>
+          <figure class="student-scene student-scene--science">
+            <div class="student-scene-art">
+              <img src="assets/student-science-cutout.webp" width="720" height="720" alt="A student adjusts a microscope as she looks through it." loading="lazy" />
+            </div>
+            <figcaption>Practical science</figcaption>
+          </figure>
+          <figure class="student-scene student-scene--volleyball">
+            <div class="student-scene-art">
+              <img src="assets/student-volleyball-cutout.webp" width="641" height="720" alt="A volleyball player brings her arms together to receive the ball." loading="lazy" />
+            </div>
+            <figcaption>Volleyball</figcaption>
+          </figure>
+        </div>
+        <p class="student-scenes-credit meta-copy" id="student-scenes-credit">AI-generated student scenes</p>
+
+        <h3 class="section-title academic-wings-title" id="academic-wings">Academic wings</h3>
         <div class="wings-tabs reveal" role="tablist" aria-label="Academic wings">
-          <button type="button" class="wing-btn is-active" role="tab" aria-selected="true" data-wing="foundational" id="wing-tab-foundational">
+          <button type="button" class="wing-btn is-active" role="tab" aria-selected="true" aria-controls="wing-foundational" id="wing-tab-foundational">
             <span class="wing-name">Foundational</span>
             <span class="wing-grades">Pre-Nursery to UKG</span>
           </button>
-          <button type="button" class="wing-btn" role="tab" aria-selected="false" data-wing="preparatory" id="wing-tab-preparatory">
+          <button type="button" class="wing-btn" role="tab" aria-selected="false" aria-controls="wing-preparatory" tabindex="-1" id="wing-tab-preparatory">
             <span class="wing-name">Preparatory &amp; middle</span>
             <span class="wing-grades">Grades I to VIII</span>
           </button>
-          <button type="button" class="wing-btn" role="tab" aria-selected="false" data-wing="secondary" id="wing-tab-secondary">
+          <button type="button" class="wing-btn" role="tab" aria-selected="false" aria-controls="wing-secondary" tabindex="-1" id="wing-tab-secondary">
             <span class="wing-name">Secondary</span>
             <span class="wing-grades">Grades IX to X</span>
           </button>
-          <button type="button" class="wing-btn" role="tab" aria-selected="false" data-wing="senior" id="wing-tab-senior">
+          <button type="button" class="wing-btn" role="tab" aria-selected="false" aria-controls="wing-senior" tabindex="-1" id="wing-tab-senior">
             <span class="wing-name">Senior secondary</span>
             <span class="wing-grades">Grades XI to XII</span>
           </button>
         </div>
 
         <div class="wing-panels reveal">
-          <article class="wing-detail is-active" id="wing-foundational" role="tabpanel" aria-labelledby="wing-tab-foundational">
+          <article class="wing-detail is-active" id="wing-foundational" role="tabpanel" aria-labelledby="wing-tab-foundational" tabindex="0">
             <div class="wing-copy">
-              <h3 class="sub-heading">Gentle curiosity, joyful habits, and expressive language.</h3>
+              <h4 class="sub-heading">Gentle curiosity, joyful habits, and expressive language.</h4>
               <p class="body-copy">
                 Young learners enter warm, unhurried classrooms shaped around play-led discovery, rhythm, storytelling, and early numeracy. Educators guide each child with patience to build confidence, kindness, and a lasting fondness for reading.
               </p>
@@ -690,9 +651,9 @@
             </figure>
           </article>
 
-          <article class="wing-detail" id="wing-preparatory" role="tabpanel" aria-labelledby="wing-tab-preparatory">
+          <article class="wing-detail" id="wing-preparatory" role="tabpanel" aria-labelledby="wing-tab-preparatory" tabindex="0">
             <div class="wing-copy">
-              <h3 class="sub-heading">Building strong foundations through experiential inquiry.</h3>
+              <h4 class="sub-heading">Building strong foundations through experiential inquiry.</h4>
               <p class="body-copy">
                 Students progress from guided exploration into structured study across mathematics, sciences, humanities, and languages. Projects, field visits, debates, and annual fetes turn classroom ideas into practical confidence.
               </p>
@@ -709,9 +670,9 @@
             </figure>
           </article>
 
-          <article class="wing-detail" id="wing-secondary" role="tabpanel" aria-labelledby="wing-tab-secondary">
+          <article class="wing-detail" id="wing-secondary" role="tabpanel" aria-labelledby="wing-tab-secondary" tabindex="0">
             <div class="wing-copy">
-              <h3 class="sub-heading">Intellectual discipline and confident board readiness.</h3>
+              <h4 class="sub-heading">Intellectual discipline and confident board readiness.</h4>
               <p class="body-copy">
                 The secondary years cultivate analytical writing, structured experimentation, and independent study habits. Regular diagnostic reviews and close mentoring prepare each scholar for the Class X CBSE examinations with composure.
               </p>
@@ -728,9 +689,9 @@
             </figure>
           </article>
 
-          <article class="wing-detail" id="wing-senior" role="tabpanel" aria-labelledby="wing-tab-senior">
+          <article class="wing-detail" id="wing-senior" role="tabpanel" aria-labelledby="wing-tab-senior" tabindex="0">
             <div class="wing-copy">
-              <h3 class="sub-heading">Focused streams for university and civic leadership.</h3>
+              <h4 class="sub-heading">Focused streams for university and civic leadership.</h4>
               <p class="body-copy">
                 Senior scholars pursue CBSE coursework led by Post Graduate Teachers across Science, Commerce, and Humanities. Career dialogues, practical research, and a serene campus atmosphere support sustained focus.
               </p>
@@ -1017,7 +978,7 @@
         <div>
           <h4 class="footer-heading">Explore</h4>
           <ul class="footer-links">
-            <li><a href="#heritage">Heritage</a></li>
+            <li><a href="about.html#school-history">Heritage</a></li>
             <li><a href="#academics">Academics</a></li>
             <li><a href="#campus">Campus</a></li>
             <li><a href="#updates">Updates</a></li>
