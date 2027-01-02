@@ -722,7 +722,10 @@
   const wingsStory = document.getElementById("wingsStory");
   const wingsStage = document.getElementById("wingsStage");
   const wingsMorphSvg = document.getElementById("wingsMorphSvg");
+  const wingsMasonry = document.getElementById("wingsMasonry");
+  const wingsMasonryPaths = wingsMasonry ? Array.from(wingsMasonry.querySelectorAll("path")) : [];
   const wingsProgressFill = document.getElementById("wingsProgressFill");
+  const wingsStageInner = wingsStage ? wingsStage.querySelector(".wings-stage-inner") : null;
   const wingsChapters = wingsStory ? Array.from(wingsStory.querySelectorAll(".wings-chapter")) : [];
 
   if (wingsStory && wingsStage && wingsMorphSvg && wingsChapters.length === 4) {
@@ -760,32 +763,45 @@
     let rafPending = false;
     let isEnhanced = false;
 
+    function disableEnhancedMode() {
+      isEnhanced = false;
+      wingsStory.classList.remove("is-story-enhanced");
+      wingsChapters.forEach(ch => {
+        ch.style.removeProperty("--ch-opacity");
+        ch.style.removeProperty("--ch-y");
+      });
+      if (wingsProgressFill) wingsProgressFill.style.transform = "scaleX(0)";
+      if (wingsMasonry) wingsMasonry.setAttribute("opacity", "0");
+      strokeEls.forEach(({ el }) => {
+        el.style.removeProperty("stroke-dasharray");
+        el.style.removeProperty("stroke-dashoffset");
+      });
+    }
+
     function renderWingsStory() {
       rafPending = false;
-      const shouldEnhance = !reducedMotionQuery.matches && window.innerHeight >= 540;
+      const header = document.getElementById("siteHeader");
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 76;
+      const availableHeight = document.documentElement.clientHeight - headerBottom;
+      let shouldEnhance = !reducedMotionQuery.matches && window.innerHeight >= 540 && availableHeight >= 460;
 
       if (shouldEnhance !== isEnhanced) {
-        isEnhanced = shouldEnhance;
-        wingsStory.classList.toggle("is-story-enhanced", isEnhanced);
-
-        if (!isEnhanced) {
-          wingsChapters.forEach(ch => {
-            ch.style.removeProperty("--ch-opacity");
-            ch.style.removeProperty("--ch-y");
-          });
-          if (wingsProgressFill) wingsProgressFill.style.transform = "scaleX(0)";
-          strokeEls.forEach(({ el }) => {
-            el.style.removeProperty("stroke-dasharray");
-            el.style.removeProperty("stroke-dashoffset");
-          });
+        if (!shouldEnhance) {
+          disableEnhancedMode();
           return;
         }
+        isEnhanced = true;
+        wingsStory.classList.add("is-story-enhanced");
       }
 
       if (!isEnhanced) return;
 
-      const header = document.getElementById("siteHeader");
-      const headerBottom = header ? header.getBoundingClientRect().bottom : 76;
+      // Ensure stage content actually fits comfortably (e.g. high browser zoom / large text)
+      if (wingsStageInner && wingsStageInner.scrollHeight > availableHeight - 8) {
+        disableEnhancedMode();
+        return;
+      }
+
       const trackRect = wingsStory.getBoundingClientRect();
       const scrollable = Math.max(1, wingsStory.offsetHeight - wingsStage.offsetHeight);
       const progress = clamp01((headerBottom - trackRect.top) / scrollable);
@@ -794,44 +810,56 @@
         wingsProgressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
 
-      // Choreography: Hold each drawing longer than the morph between chapters
+      // Prompt timing table:
+      // 0.00-0.18: Foundational (spine visible at entry, cover & ruled pages draw in around it)
+      // 0.18-0.26: notebook rules -> project grid, switch to Preparatory & middle
+      // 0.26-0.43: hold project grid
+      // 0.43-0.51: grid -> geometry construction, switch to Secondary
+      // 0.51-0.68: hold geometry construction
+      // 0.68-0.78: geometry arc -> veranda arch + three paths + masonry lines, switch to Senior secondary
+      // 0.78-1.00: hold completed arch & release into #academic-wing-details
       let fromKey = "book";
       let toKey = "book";
       let localT = 0;
 
-      if (progress <= 0.22) {
+      if (progress <= 0.18) {
         fromKey = "book";
         toKey = "book";
         localT = 0;
-      } else if (progress < 0.32) {
+      } else if (progress < 0.26) {
         fromKey = "book";
         toKey = "grid";
-        localT = smoothstep((progress - 0.22) / 0.10);
-      } else if (progress <= 0.48) {
+        localT = smoothstep((progress - 0.18) / 0.08);
+      } else if (progress <= 0.43) {
         fromKey = "grid";
         toKey = "grid";
         localT = 0;
-      } else if (progress < 0.58) {
+      } else if (progress < 0.51) {
         fromKey = "grid";
         toKey = "geometry";
-        localT = smoothstep((progress - 0.48) / 0.10);
-      } else if (progress <= 0.72) {
+        localT = smoothstep((progress - 0.43) / 0.08);
+      } else if (progress <= 0.68) {
         fromKey = "geometry";
         toKey = "geometry";
         localT = 0;
-      } else if (progress < 0.84) {
+      } else if (progress < 0.78) {
         fromKey = "geometry";
         toKey = "arch";
-        localT = smoothstep((progress - 0.72) / 0.12);
+        localT = smoothstep((progress - 0.68) / 0.10);
       } else {
         fromKey = "arch";
         toKey = "arch";
         localT = 0;
       }
 
-      // Subtle draw-in for Chapter 1: spine first (visible immediately), then outline, then ruled pages
-      const outlineAmt = 0.75 + 0.25 * smoothstep(progress / 0.06);
-      const ruledAmt = 0.55 + 0.45 * smoothstep((progress - 0.04) / 0.08);
+      // Chapter 1 draw-in: spine always visible at entry, cover draws in (0-7%), ruled pages (4-12%)
+      const coverAmt = smoothstep(progress / 0.07);
+      const ruledAmt = smoothstep((progress - 0.04) / 0.08);
+      const coverDraw = 0.65 + 0.35 * coverAmt;
+      const ruledDraw = 0.35 + 0.65 * ruledAmt;
+
+      // Subtle guide detail finish near the end of transitions
+      const masonryProgress = smoothstep((progress - 0.73) / 0.05);
 
       strokeEls.forEach(({ key, el }) => {
         el.setAttribute("d", buildMorphPath(WING_SHAPES[fromKey][key], WING_SHAPES[toKey][key], localT));
@@ -840,34 +868,43 @@
           el.style.strokeDasharray = "";
           el.style.strokeDashoffset = "";
         } else if (key === "outline" || key === "frame") {
-          el.style.strokeDasharray = outlineAmt < 0.999 ? "100" : "";
-          el.style.strokeDashoffset = outlineAmt < 0.999 ? (100 * (1 - outlineAmt)).toFixed(2) : "";
+          el.style.strokeDasharray = coverDraw < 0.999 ? "100" : "";
+          el.style.strokeDashoffset = coverDraw < 0.999 ? (100 * (1 - coverDraw)).toFixed(2) : "";
         } else if (key.startsWith("line") || key.startsWith("guide")) {
-          el.style.strokeDasharray = ruledAmt < 0.999 ? "100" : "";
-          el.style.strokeDashoffset = ruledAmt < 0.999 ? (100 * (1 - ruledAmt)).toFixed(2) : "";
+          el.style.strokeDasharray = ruledDraw < 0.999 ? "100" : "";
+          el.style.strokeDashoffset = ruledDraw < 0.999 ? (100 * (1 - ruledDraw)).toFixed(2) : "";
         } else {
           el.style.strokeDasharray = "";
           el.style.strokeDashoffset = "";
         }
       });
 
-      // Chapter copy opacity (single clean change per chapter)
-      const ch1Out = smoothstep((progress - 0.22) / 0.04);
-      const ch2In = smoothstep((progress - 0.26) / 0.05);
-      const ch2Out = smoothstep((progress - 0.48) / 0.04);
-      const ch3In = smoothstep((progress - 0.52) / 0.05);
-      const ch3Out = smoothstep((progress - 0.72) / 0.05);
-      const ch4In = smoothstep((progress - 0.77) / 0.06);
+      if (wingsMasonry) {
+        wingsMasonry.setAttribute("opacity", (0.72 * masonryProgress).toFixed(3));
+        const dashOffset = (100 * (1 - masonryProgress)).toFixed(2);
+        wingsMasonryPaths.forEach(p => {
+          p.style.strokeDasharray = masonryProgress < 0.999 ? "100" : "";
+          p.style.strokeDashoffset = masonryProgress < 0.999 ? dashOffset : "";
+        });
+      }
+
+      // Single crisp copy switch per transition, completely still during holds
+      const ch1Out = smoothstep((progress - 0.20) / 0.03);
+      const ch2In = smoothstep((progress - 0.22) / 0.04);
+      const ch2Out = smoothstep((progress - 0.45) / 0.03);
+      const ch3In = smoothstep((progress - 0.47) / 0.04);
+      const ch3Out = smoothstep((progress - 0.70) / 0.03);
+      const ch4In = smoothstep((progress - 0.72) / 0.05);
 
       const op1 = 1 - ch1Out;
       const op2 = Math.min(ch2In, 1 - ch2Out);
       const op3 = Math.min(ch3In, 1 - ch3Out);
       const op4 = ch4In;
 
-      setChapterVisual(wingsChapters[0], op1, -8 * ch1Out);
-      setChapterVisual(wingsChapters[1], op2, 8 * (1 - ch2In) - 8 * ch2Out);
-      setChapterVisual(wingsChapters[2], op3, 8 * (1 - ch3In) - 8 * ch3Out);
-      setChapterVisual(wingsChapters[3], op4, 8 * (1 - ch4In));
+      setChapterVisual(wingsChapters[0], op1, 0);
+      setChapterVisual(wingsChapters[1], op2, 0);
+      setChapterVisual(wingsChapters[2], op3, 0);
+      setChapterVisual(wingsChapters[3], op4, 0);
     }
 
     function scheduleWingsStory() {
