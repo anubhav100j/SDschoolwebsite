@@ -1,7 +1,7 @@
 # Brand Direction & Intro Animation Plan
 
 **Project:** S.D. City Public School, Hoshiarpur — Official Website  
-**Status:** Centered School Entrance Intro Shipped (Full-Site Re-theme Pending)  
+**Status:** Full-Site Light-Mode Re-theme & Typography Scale Aligned (Intro + Public Site + About + Admin)  
 **Mode:** Light Mode Only  
 
 ---
@@ -38,7 +38,7 @@ The school's physical campus building defines the target identity: a crisp, warm
 - **~25–30% Ink & Structure:** `#1E1918` / `#5A514E` typography and subtle hairline dividers provide editorial clarity.
 - **~8–10% Brand Accents:** `#7A1F24` (Heritage Oxblood) reserved for the wordmark, primary buttons, and key focal moments; `#A67C52` (Brushed Bronze) used sparingly (~2–3%) for thin rules and legacy cues.
 
-> **Note on current codebase:** The existing [styles.css](../styles.css) currently uses a Deep Botanical Pine (`#0F2119`) + Antique Bronze (`#8A6830`) + Chalk Limestone (`#FAF9F6`) palette. Aligning the rest of the website to this Heritage Oxblood, Alabaster & Brushed Bronze palette is tracked in **Section 5 (Open Decisions)**.
+> **Note:** [styles.css](../styles.css), [about.css](../about.css), and [admin.css](../admin.css) now implement this Heritage Oxblood, Alabaster, Linen & Brushed Bronze light-mode palette and the strict 3-size body scale (`--text-heading`, `--text-body`, `--text-sm`) below the hero.
 
 ---
 

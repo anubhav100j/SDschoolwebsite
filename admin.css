@@ -1,9 +1,24 @@
 /* ==========================================================================
    SDCPS ADMIN CMS CONSOLE — EDITORIAL DESIGN SYSTEM
-   Shares tokens with the public website for cohesive brand craft.
+   Shares Heritage Oxblood, Alabaster & Brushed Bronze tokens with styles.css.
    ========================================================================== */
 
 .admin-shell {
+  --bg-canvas: var(--bg-alabaster);
+  --bg-forest: var(--ink-primary);
+  --ink-light: var(--ink-on-dark);
+  --ink-light-muted: var(--ink-on-dark-muted);
+  --accent-brass: var(--accent-bronze);
+  --accent-brass-light: var(--accent-bronze-light);
+  --accent-brass-subtle: var(--brand-mist);
+  --rule-light: var(--rule);
+  --rule-medium: var(--rule-strong);
+  --rule-brass: rgba(166, 124, 82, 0.45);
+  --font-mono: var(--font-sans);
+  --transition-fast: var(--t-fast);
+  --ease-editorial: var(--ease-out);
+  --shadow-modal: 0 24px 56px rgba(30, 25, 24, 0.18);
+
   min-height: 100vh;
   display: grid;
   grid-template-columns: 270px 1fr;
@@ -76,7 +91,7 @@
 }
 
 .admin-nav-btn.is-active {
-  background-color: rgba(198, 164, 109, 0.14);
+  background-color: rgba(212, 180, 148, 0.16);
   color: var(--ink-light);
   border-left-color: var(--accent-brass-light);
 }
@@ -125,9 +140,9 @@
 
 .admin-page-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-size: var(--text-heading);
   font-weight: 400;
-  color: var(--bg-forest);
+  color: var(--ink-primary);
   line-height: 1.1;
   margin-top: 0.35rem;
 }
@@ -187,11 +202,11 @@
 }
 
 .cms-card {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-page);
   border: 1px solid var(--rule-light);
   padding: 1.5rem;
   border-radius: 3px;
-  box-shadow: 0 12px 32px rgba(14, 27, 21, 0.05);
+  box-shadow: 0 12px 32px rgba(30, 25, 24, 0.05);
 }
 
 .cms-card-title {
@@ -272,21 +287,21 @@
 }
 
 .badge--urgent {
-  background-color: rgba(166, 82, 58, 0.12);
-  border-color: rgba(166, 82, 58, 0.4);
-  color: #8A3924;
+  background-color: var(--brand-mist);
+  border-color: rgba(122, 31, 36, 0.35);
+  color: var(--brand-oxblood);
 }
 
 .badge--live {
-  background-color: rgba(20, 38, 30, 0.1);
-  border-color: rgba(20, 38, 30, 0.35);
-  color: var(--bg-forest);
+  background-color: rgba(30, 25, 24, 0.08);
+  border-color: var(--rule-strong);
+  color: var(--ink-primary);
 }
 
 .badge--pin {
-  background-color: var(--accent-brass-subtle);
+  background-color: var(--brand-mist);
   border-color: var(--rule-brass);
-  color: #7D5E2F;
+  color: var(--brand-claret);
 }
 
 .record-title {
@@ -335,8 +350,8 @@
 }
 
 .icon-btn--danger:hover {
-  border-color: #8A3924;
-  color: #8A3924;
+  border-color: var(--brand-oxblood);
+  color: var(--brand-oxblood);
 }
 
 /* Profile Grid */
@@ -346,24 +361,39 @@
   gap: 1.15rem;
 }
 
+.btn--outline-light {
+  background-color: transparent;
+  border: 1px solid var(--rule-dark);
+  color: var(--ink-on-dark);
+  padding: 0.65rem 1rem;
+  justify-content: center;
+}
+
+.btn--outline-light:hover,
+.btn--outline-light:focus-visible {
+  background-color: rgba(252, 251, 249, 0.08);
+  border-color: var(--accent-bronze-light);
+  color: var(--ink-on-dark);
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background-color: var(--bg-forest);
-  color: var(--ink-light);
-  border: 1px solid var(--accent-brass);
+  background-color: var(--ink-primary);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--accent-bronze);
   padding: 0.85rem 1.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
   border-radius: 2px;
-  box-shadow: var(--shadow-modal);
+  box-shadow: 0 24px 56px rgba(30, 25, 24, 0.22);
   transform: translateY(16px);
   opacity: 0;
   pointer-events: none;
-  transition: transform 280ms var(--ease-editorial), opacity 240ms ease;
+  transition: transform 280ms var(--ease-out), opacity 240ms ease;
   z-index: 1500;
 }
 
