@@ -716,53 +716,177 @@
   });
 
   /* -----------------------------------------------------------------------
-     4. Academic Wings Switcher
+     4. Academic Wings — Four-Chapter Pinned Scroll Story
+     Storybook -> Project grid -> Geometry construction -> Veranda arch + 3 paths
      ----------------------------------------------------------------------- */
-  const wingBtns = Array.from(document.querySelectorAll('.wing-btn'));
-  const wingDetails = document.querySelectorAll('.wing-detail');
+  const wingsStory = document.getElementById("wingsStory");
+  const wingsStage = document.getElementById("wingsStage");
+  const wingsMorphSvg = document.getElementById("wingsMorphSvg");
+  const wingsProgressFill = document.getElementById("wingsProgressFill");
+  const wingsChapters = wingsStory ? Array.from(wingsStory.querySelectorAll(".wings-chapter")) : [];
 
-  function selectWing(button) {
-    const panelId = button.getAttribute('aria-controls');
+  if (wingsStory && wingsStage && wingsMorphSvg && wingsChapters.length === 4) {
+    const STROKE_KEYS = ["spine","outline","frame","arc","line1","line2","line3","line4","line5","line6","guide1","guide2","guide3","path1","path2","path3"];
+    const WING_SHAPES = {"book":{"spine":[280,126,280,154.7,280,183.3,280,212,280,240.7,280,269.3,280,298],"outline":[96,294,96,236.7,96,179.3,96,122,156,108,234,108,280,126,326,108,404,108,464,122,464,179.3,464,236.7,464,294,404,280,326,280,280,298,234,280,156,280,96,294],"frame":[110,280,110,231.3,110,182.7,110,134,166,122,238,122,280,138,322,122,394,122,450,134,450,182.7,450,231.3,450,280],"arc":[130,156,170,150,224,152,280,162,336,152,390,150,430,156,430,156,430,156,430,156,430,156,430,156,430,156],"line1":[130,186,151.3,184.7,172.7,183.3,194,182,214.7,184,235.3,186,256,188],"line2":[130,218,151.3,216.7,172.7,215.3,194,214,214.7,216,235.3,218,256,220],"line3":[130,250,151.3,248.7,172.7,247.3,194,246,214.7,248,235.3,250,256,252],"line4":[304,188,324.7,186,345.3,184,366,182,387.3,183.3,408.7,184.7,430,186],"line5":[304,220,324.7,218,345.3,216,366,214,387.3,215.3,408.7,216.7,430,218],"line6":[304,252,324.7,250,345.3,248,366,246,387.3,247.3,408.7,248.7,430,250],"guide1":[130,140,146.7,139.3,163.3,138.7,180,138],"guide2":[304,140,323.3,139.3,342.7,138.7,362,138],"guide3":[264,298,274.7,298,285.3,298,296,298],"path1":[122,304,143.3,302,164.7,300,186,298,205.3,300,224.7,302,244,304],"path2":[256,308,264,309.3,272,310.7,280,312,288,310.7,296,309.3,304,308],"path3":[316,304,335.3,302,354.7,300,374,298,395.3,300,416.7,302,438,304]},"grid":{"spine":[280,120,280,149.3,280,178.7,280,208,280,237.3,280,266.7,280,296],"outline":[100,296,100,237.3,100,178.7,100,120,160,120,220,120,280,120,340,120,400,120,460,120,460,178.7,460,237.3,460,296,400,296,340,296,280,296,220,296,160,296,100,296],"frame":[118,278,118,231.3,118,184.7,118,138,172,138,226,138,280,138,334,138,388,138,442,138,442,184.7,442,231.3,442,278],"arc":[118,138,172,138,226,138,280,138,334,138,388,138,442,138,442,184.7,442,231.3,442,278,334,278,226,278,118,278],"line1":[118,173,172,173,226,173,280,173,334,173,388,173,442,173],"line2":[118,208,172,208,226,208,280,208,334,208,388,208,442,208],"line3":[118,243,172,243,226,243,280,243,334,243,388,243,442,243],"line4":[172,138,172,161.3,172,184.7,172,208,172,231.3,172,254.7,172,278],"line5":[226,138,226,161.3,226,184.7,226,208,226,231.3,226,254.7,226,278],"line6":[334,138,334,161.3,334,184.7,334,208,334,231.3,334,254.7,334,278],"guide1":[388,138,388,184.7,388,231.3,388,278],"guide2":[172,243,208,219.7,244,196.3,280,173],"guide3":[280,173,316,161.3,352,149.7,388,138],"path1":[118,306,136,306,154,306,172,306,190,306,208,306,226,306],"path2":[246,306,257.3,306,268.7,306,280,306,291.3,306,302.7,306,314,306],"path3":[334,306,352,306,370,306,388,306,406,306,424,306,442,306]},"geometry":{"spine":[280,108,280,136,280,164,280,192,280,219.3,280,246.7,280,274],"outline":[112,274,112,236.7,112,199.3,112,162,168,162,224,162,280,162,336,162,392,162,448,162,448,199.3,448,236.7,448,274,392,274,336,274,280,274,224,274,168,274,112,274],"frame":[168,274,186.7,255.3,205.3,236.7,224,218,242.7,199.3,261.3,180.7,280,162,298.7,180.7,317.3,199.3,336,218,354.7,236.7,373.3,255.3,392,274],"arc":[168,274,168,212.1,218.1,162,280,162,341.9,162,392,212.1,392,274,392,274,392,274,392,274,392,274,392,274,392,274],"line1":[140,162,186.7,162,233.3,162,280,162,326.7,162,373.3,162,420,162],"line2":[150,218,193.3,218,236.7,218,280,218,323.3,218,366.7,218,410,218],"line3":[88,274,152,274,216,274,280,274,344,274,408,274,472,274],"line4":[280,274,264.7,258.7,249.3,243.3,234,228,218,212,202,196,186,180],"line5":[280,274,295.3,258.7,310.7,243.3,326,228,342,212,358,196,374,180],"line6":[224,162,224,180.7,224,199.3,224,218,224,236.7,224,255.3,224,274],"guide1":[336,162,336,199.3,336,236.7,336,274],"guide2":[268,162,276,162,284,162,292,162],"guide3":[274,274,278,274,282,274,286,274],"path1":[210,288,215.3,288,220.7,288,226,288,230.7,288,235.3,288,240,288],"path2":[268,288,272,288,276,288,280,288,284,288,288,288,292,288],"path3":[320,288,324.7,288,329.3,288,334,288,339.3,288,344.7,288,350,288]},"arch":{"spine":[66,130,137.3,130,208.7,130,280,130,351.3,130,422.7,130,494,130],"outline":[66,266,66,213.3,66,160.7,66,108,109.3,108,152.7,108,196,108,224,108,252,108,280,108,308,108,336,108,364,108,407.3,108,450.7,108,494,108,494,160.7,494,213.3,494,266],"frame":[214,266,214,242.7,214,219.3,214,196,214,178,232,168,280,168,328,168,346,178,346,196,346,219.3,346,242.7,346,266],"arc":[196,266,196,186,214,156,280,156,346,156,364,186,364,266,364,266,364,266,364,266,364,266,364,266,364,266],"line1":[66,142,137.3,142,208.7,142,280,142,351.3,142,422.7,142,494,142],"line2":[54,276,129.3,276,204.7,276,280,276,355.3,276,430.7,276,506,276],"line3":[42,288,121.3,288,200.7,288,280,288,359.3,288,438.7,288,518,288],"line4":[96,266,96,186,104,158,134,158,164,158,172,186,172,266],"line5":[388,266,388,186,396,158,426,158,456,158,464,186,464,266],"line6":[164,266,164,243.3,164,220.7,164,198,164,178,152,168,134,168],"guide1":[396,266,396,243.3,396,220.7,396,198],"guide2":[66,98,208.7,98,351.3,98,494,98],"guide3":[396,198,396,178,408,168,426,168],"path1":[254,288,244,314,214,342,176,360,156,368,140,374,124,378],"path2":[280,288,280,303.3,280,318.7,280,334,280,350,280,366,280,382],"path3":[306,288,316,314,346,342,384,360,404,368,420,374,436,378]}};
 
-    wingBtns.forEach(tab => {
-      const active = tab === button;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-    });
+    const strokeEls = STROKE_KEYS.map(key => ({
+      key,
+      el: wingsMorphSvg.querySelector(`[data-stroke="${key}"]`)
+    })).filter(item => item.el);
 
-    wingDetails.forEach(panel => {
-      panel.classList.toggle('is-active', panel.id === panelId);
-    });
-  }
+    const clamp01 = v => Math.max(0, Math.min(1, v));
+    const smoothstep = v => {
+      const t = clamp01(v);
+      return t * t * (3 - 2 * t);
+    };
 
-  wingBtns.forEach((button, index) => {
-    button.addEventListener('click', () => selectWing(button));
-    button.addEventListener('keydown', event => {
-      let nextIndex;
-      switch (event.key) {
-        case 'ArrowLeft':
-          nextIndex = (index + wingBtns.length - 1) % wingBtns.length;
-          break;
-        case 'ArrowRight':
-          nextIndex = (index + 1) % wingBtns.length;
-          break;
-        case 'Home':
-          nextIndex = 0;
-          break;
-        case 'End':
-          nextIndex = wingBtns.length - 1;
-          break;
-        default:
+    function buildMorphPath(a, b, t) {
+      const len = a.length;
+      const lerp = i => (a[i] + (b[i] - a[i]) * t).toFixed(1);
+      let d = `M${lerp(0)} ${lerp(1)}`;
+      for (let i = 2; i < len; i += 6) {
+        d += ` C${lerp(i)} ${lerp(i + 1)} ${lerp(i + 2)} ${lerp(i + 3)} ${lerp(i + 4)} ${lerp(i + 5)}`;
+      }
+      return d;
+    }
+
+    function setChapterVisual(el, opacity, offsetY) {
+      el.style.setProperty("--ch-opacity", opacity.toFixed(3));
+      el.style.setProperty("--ch-y", `${offsetY.toFixed(1)}px`);
+      el.classList.toggle("is-active", opacity > 0.5);
+    }
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafPending = false;
+    let isEnhanced = false;
+
+    function renderWingsStory() {
+      rafPending = false;
+      const shouldEnhance = !reducedMotionQuery.matches && window.innerHeight >= 540;
+
+      if (shouldEnhance !== isEnhanced) {
+        isEnhanced = shouldEnhance;
+        wingsStory.classList.toggle("is-story-enhanced", isEnhanced);
+
+        if (!isEnhanced) {
+          wingsChapters.forEach(ch => {
+            ch.style.removeProperty("--ch-opacity");
+            ch.style.removeProperty("--ch-y");
+          });
+          if (wingsProgressFill) wingsProgressFill.style.transform = "scaleX(0)";
+          strokeEls.forEach(({ el }) => {
+            el.style.removeProperty("stroke-dasharray");
+            el.style.removeProperty("stroke-dashoffset");
+          });
           return;
+        }
       }
 
-      event.preventDefault();
-      const nextTab = wingBtns[nextIndex];
-      selectWing(nextTab);
-      nextTab.focus();
-    });
-  });
+      if (!isEnhanced) return;
+
+      const header = document.getElementById("siteHeader");
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 76;
+      const trackRect = wingsStory.getBoundingClientRect();
+      const scrollable = Math.max(1, wingsStory.offsetHeight - wingsStage.offsetHeight);
+      const progress = clamp01((headerBottom - trackRect.top) / scrollable);
+
+      if (wingsProgressFill) {
+        wingsProgressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+
+      // Choreography: Hold each drawing longer than the morph between chapters
+      let fromKey = "book";
+      let toKey = "book";
+      let localT = 0;
+
+      if (progress <= 0.22) {
+        fromKey = "book";
+        toKey = "book";
+        localT = 0;
+      } else if (progress < 0.32) {
+        fromKey = "book";
+        toKey = "grid";
+        localT = smoothstep((progress - 0.22) / 0.10);
+      } else if (progress <= 0.48) {
+        fromKey = "grid";
+        toKey = "grid";
+        localT = 0;
+      } else if (progress < 0.58) {
+        fromKey = "grid";
+        toKey = "geometry";
+        localT = smoothstep((progress - 0.48) / 0.10);
+      } else if (progress <= 0.72) {
+        fromKey = "geometry";
+        toKey = "geometry";
+        localT = 0;
+      } else if (progress < 0.84) {
+        fromKey = "geometry";
+        toKey = "arch";
+        localT = smoothstep((progress - 0.72) / 0.12);
+      } else {
+        fromKey = "arch";
+        toKey = "arch";
+        localT = 0;
+      }
+
+      // Subtle draw-in for Chapter 1: spine first (visible immediately), then outline, then ruled pages
+      const outlineAmt = 0.75 + 0.25 * smoothstep(progress / 0.06);
+      const ruledAmt = 0.55 + 0.45 * smoothstep((progress - 0.04) / 0.08);
+
+      strokeEls.forEach(({ key, el }) => {
+        el.setAttribute("d", buildMorphPath(WING_SHAPES[fromKey][key], WING_SHAPES[toKey][key], localT));
+
+        if (key === "spine") {
+          el.style.strokeDasharray = "";
+          el.style.strokeDashoffset = "";
+        } else if (key === "outline" || key === "frame") {
+          el.style.strokeDasharray = outlineAmt < 0.999 ? "100" : "";
+          el.style.strokeDashoffset = outlineAmt < 0.999 ? (100 * (1 - outlineAmt)).toFixed(2) : "";
+        } else if (key.startsWith("line") || key.startsWith("guide")) {
+          el.style.strokeDasharray = ruledAmt < 0.999 ? "100" : "";
+          el.style.strokeDashoffset = ruledAmt < 0.999 ? (100 * (1 - ruledAmt)).toFixed(2) : "";
+        } else {
+          el.style.strokeDasharray = "";
+          el.style.strokeDashoffset = "";
+        }
+      });
+
+      // Chapter copy opacity (single clean change per chapter)
+      const ch1Out = smoothstep((progress - 0.22) / 0.04);
+      const ch2In = smoothstep((progress - 0.26) / 0.05);
+      const ch2Out = smoothstep((progress - 0.48) / 0.04);
+      const ch3In = smoothstep((progress - 0.52) / 0.05);
+      const ch3Out = smoothstep((progress - 0.72) / 0.05);
+      const ch4In = smoothstep((progress - 0.77) / 0.06);
+
+      const op1 = 1 - ch1Out;
+      const op2 = Math.min(ch2In, 1 - ch2Out);
+      const op3 = Math.min(ch3In, 1 - ch3Out);
+      const op4 = ch4In;
+
+      setChapterVisual(wingsChapters[0], op1, -8 * ch1Out);
+      setChapterVisual(wingsChapters[1], op2, 8 * (1 - ch2In) - 8 * ch2Out);
+      setChapterVisual(wingsChapters[2], op3, 8 * (1 - ch3In) - 8 * ch3Out);
+      setChapterVisual(wingsChapters[3], op4, 8 * (1 - ch4In));
+    }
+
+    function scheduleWingsStory() {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(renderWingsStory);
+    }
+
+    window.addEventListener("scroll", scheduleWingsStory, { passive: true });
+    window.addEventListener("resize", scheduleWingsStory, { passive: true });
+    window.addEventListener("pageshow", scheduleWingsStory);
+    if (reducedMotionQuery.addEventListener) {
+      reducedMotionQuery.addEventListener("change", scheduleWingsStory);
+    } else if (reducedMotionQuery.addListener) {
+      reducedMotionQuery.addListener(scheduleWingsStory);
+    }
+
+    renderWingsStory();
+  }
 
   /* -----------------------------------------------------------------------
      6. Modals (Space Dossiers, CBSE Disclosure, Fee Desk)

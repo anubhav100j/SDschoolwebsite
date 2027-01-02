@@ -1125,9 +1125,7 @@ input, select, textarea {
   color: var(--brand-oxblood);
 }
 
-.student-growth-link:focus-visible,
-.wing-btn:focus-visible,
-.wing-detail:focus-visible {
+.student-growth-link:focus-visible {
   outline: 2px solid var(--brand-oxblood);
   outline-offset: 4px;
 }
@@ -1247,92 +1245,309 @@ input, select, textarea {
   text-align: end;
 }
 
-.academic-wings-title {
-  max-width: none;
-  margin-block: clamp(2.75rem, 6vw, 5.5rem) clamp(1.25rem, 2.5vw, 2.2rem);
-  padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
+/* Academic wings — Warm alabaster notebook band */
+.section--alabaster {
+  background-color: var(--bg-alabaster);
   border-top: 1px solid var(--rule);
 }
 
-.wings-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 3rem;
+.wings-section {
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
 }
 
-.wing-btn {
-  text-align: left;
-  padding: 0 1.25rem 1.25rem 0;
+.wings-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 1rem 3.5rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wings-intro .section-desc {
+  justify-self: end;
+}
+
+.wing-row-summary:focus-visible {
+  outline: 2px solid var(--brand-oxblood);
+  outline-offset: -2px;
+}
+
+/* Static reading order fallback (no JS / reduced motion / short viewport) */
+.wings-story {
   position: relative;
-  color: var(--ink-muted);
+}
+
+.wings-chapters {
+  display: flex;
+  flex-direction: column;
+}
+
+.wings-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 4.2vw, 3.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.wings-chapter-copy {
+  order: 1;
+}
+
+.wings-chapter-art {
+  order: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.wings-line-svg {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  color: var(--brand-oxblood);
+}
+
+.wings-chapter-eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--brand-oxblood);
+  margin-bottom: 0.5rem;
+}
+
+.wings-chapter-grade {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin-bottom: 0.9rem;
+}
+
+.wings-chapter-copy .body-copy {
+  max-width: 44ch;
+}
+
+.wings-visual,
+.wings-stage-controls {
+  display: none;
+}
+
+/* Enhanced pinned sticky stage (~3 viewport heights of scroll travel) */
+.wings-story.is-story-enhanced {
+  height: 360svh;
+}
+
+.wings-story.is-story-enhanced .wings-stage {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100svh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-alabaster);
+  border-bottom: 1px solid var(--rule);
+}
+
+.wings-story.is-story-enhanced .wings-stage-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.wings-story.is-story-enhanced .wings-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.4rem, 3vh, 2.25rem);
+}
+
+.wings-story.is-story-enhanced .wings-chapters {
+  display: grid;
+  align-items: start;
+}
+
+.wings-story.is-story-enhanced .wings-chapter {
+  grid-area: 1 / 1;
+  display: block;
+  padding-block: 0;
+  border-bottom: 0;
+  opacity: var(--ch-opacity, 0);
+  transform: translateY(var(--ch-y, 10px));
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.wings-story.is-story-enhanced .wings-chapter-art {
+  display: none;
+}
+
+.wings-story.is-story-enhanced .wings-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wings-story.is-story-enhanced .wings-morph-svg {
+  width: min(100%, 38rem);
+  max-height: min(64svh, 29rem);
+}
+
+.wings-story.is-story-enhanced .wings-stage-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.wings-progress-track {
+  position: relative;
+  width: min(14rem, 100%);
+  height: 1px;
+  background-color: var(--rule);
+  overflow: hidden;
+}
+
+.wings-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--brand-oxblood);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.wings-jump-link:focus-visible {
+  outline: 2px solid var(--brand-oxblood);
+  outline-offset: 4px;
+}
+
+.wings-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0;
+  color: var(--brand-oxblood);
+}
+
+/* Compact curriculum directory directly beneath the releasing stage */
+.grade-directory {
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.wings-accordion {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.wing-row + .wing-row {
+  border-top: 1px solid var(--rule);
+}
+
+.wing-row-summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) auto;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding-block: 1.15rem;
+  cursor: pointer;
   transition: color var(--t-fast);
 }
 
-.wing-btn::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 0;
-  height: 1.5px;
-  background-color: var(--ink-primary);
-  transition: width var(--t-mid);
+.wing-row-summary::-webkit-details-marker {
+  display: none;
 }
 
-.wing-btn:hover,
-.wing-btn.is-active {
-  color: var(--ink-primary);
+.wing-row-summary:hover .wing-row-name,
+.wing-row[open] > .wing-row-summary .wing-row-name {
+  color: var(--brand-oxblood);
 }
 
-.wing-btn.is-active::after {
-  width: 85%;
-}
-
-.wing-name {
-  display: block;
+.wing-row-name {
   font-family: var(--font-serif);
   font-size: var(--text-body);
   font-weight: 500;
   line-height: 1.3;
+  color: var(--ink-primary);
+  transition: color var(--t-fast);
 }
 
-.wing-grades {
-  display: block;
+.wing-row-grades {
   font-size: var(--text-sm);
-  color: var(--ink-muted);
-  margin-top: 0.25rem;
+  color: var(--ink-secondary);
 }
 
-.wing-detail {
-  display: none;
-  grid-template-columns: 1fr 1.08fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  animation: fadeUp 380ms var(--ease-out);
+.wing-row-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--brand-oxblood);
 }
 
-.wing-detail.is-active {
+.wing-row-icon::before,
+.wing-row-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform var(--t-fast), opacity var(--t-fast);
+}
+
+.wing-row-icon::before {
+  width: 14px;
+  height: 1.5px;
+}
+
+.wing-row-icon::after {
+  width: 1.5px;
+  height: 14px;
+}
+
+.wing-row[open] > .wing-row-summary .wing-row-icon::after {
+  transform: translate(-50%, -50%) scaleY(0);
+  opacity: 0;
+}
+
+.wing-row-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding: 0.4rem 0 2rem;
+}
+
+.wing-row-heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  margin-bottom: 0.65rem;
+}
+
+.wing-row-copy .text-link {
+  margin-top: 1.1rem;
+  color: var(--brand-oxblood);
 }
 
 .wing-list {
   list-style: none;
-  margin-block: 1.75rem 2rem;
   border-top: 1px solid var(--rule);
 }
 
 .wing-list li {
   font-size: var(--text-body);
   color: var(--ink-primary);
-  padding-block: 0.72rem;
+  padding-block: 0.68rem;
   border-bottom: 1px solid var(--rule);
-}
-
-.wing-media img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background-color: var(--bg-linen);
 }
 
 /* ==========================================================================
@@ -1938,11 +2153,24 @@ input, select, textarea {
   .history-entry,
   .student-scene::before,
   .student-scene-art img,
-  .wing-detail,
+  .wings-story.is-story-enhanced .wings-chapter,
+  .wing-row-icon::before,
+  .wing-row-icon::after,
   .modal-dialog,
   .mobile-drawer {
     transition: none;
     animation: none;
+  }
+  .wings-story.is-story-enhanced {
+    height: auto;
+  }
+  .wings-story.is-story-enhanced .wings-stage {
+    position: static;
+    height: auto;
+  }
+  .wings-story.is-story-enhanced .wings-chapter {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -1951,19 +2179,16 @@ input, select, textarea {
    ========================================================================== */
 @media (max-width: 1040px) {
   .section-header,
-  .wing-detail.is-active,
+  .wings-intro,
+  .wing-row-panel,
   .voices-layout,
   .admissions-grid {
     grid-template-columns: 1fr;
   }
 
-  .section-header .section-desc {
+  .section-header .section-desc,
+  .wings-intro .section-desc {
     justify-self: start;
-  }
-
-  .wings-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 1.5rem;
   }
 
   .space-item--wide,
@@ -2021,6 +2246,76 @@ input, select, textarea {
 
   .student-scene--science {
     border-end-start-radius: var(--scene-corner);
+  }
+
+  .wings-chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+
+  .wings-chapter-art {
+    order: 1;
+  }
+
+  .wings-chapter-copy {
+    order: 2;
+  }
+
+  .wings-story.is-story-enhanced {
+    height: 340svh;
+  }
+
+  .wings-story.is-story-enhanced .wings-stage {
+    align-items: center;
+  }
+
+  .wings-story.is-story-enhanced .wings-stage-inner {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: clamp(0.6rem, 2svh, 1.25rem);
+  }
+
+  .wings-story.is-story-enhanced .wings-visual {
+    order: 1;
+  }
+
+  .wings-story.is-story-enhanced .wings-morph-svg {
+    width: min(100%, 24rem);
+    max-height: 35svh;
+  }
+
+  .wings-story.is-story-enhanced .wings-narrative {
+    order: 2;
+    gap: 0.75rem;
+  }
+
+  .wings-chapter-eyebrow {
+    margin-bottom: 0.25rem;
+  }
+
+  .wings-chapter-grade {
+    margin-bottom: 0.45rem;
+  }
+
+  .wing-row-summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 1rem;
+    padding-block: 1.1rem;
+  }
+
+  .wing-row-grades {
+    grid-column: 1;
+    font-size: var(--text-sm);
+  }
+
+  .wing-row-icon {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .wing-row-panel {
+    padding-bottom: 1.5rem;
   }
 
   .main-nav,
