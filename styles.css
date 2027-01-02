@@ -1685,12 +1685,6 @@ input, select, textarea {
   color: var(--ink-muted);
 }
 
-.stewardship-notes {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-}
-
 .note-row {
   border-top: 1px solid var(--rule);
   padding-top: 1.5rem;
@@ -1701,10 +1695,6 @@ input, select, textarea {
   font-weight: 600;
   color: var(--ink-primary);
   margin-bottom: 0.6rem;
-}
-
-.note-row .text-link {
-  margin-top: 1rem;
 }
 
 /* ==========================================================================
@@ -1919,6 +1909,149 @@ input, select, textarea {
 
 .form-confirmation .text-link {
   margin-top: 1.25rem;
+}
+
+/* ==========================================================================
+   VISIT OUR CAMPUS — Dotted Punjab silhouette & directions (local styles)
+   ========================================================================== */
+.visit-campus-grid {
+  align-items: center;
+}
+
+.visit-campus-grid > * {
+  min-width: 0;
+}
+
+.visit-campus-info .section-title {
+  margin-bottom: 1.25rem;
+}
+
+.visit-campus-address {
+  font-style: normal;
+  color: var(--ink-secondary);
+  margin-bottom: 2rem;
+}
+
+.visit-campus-address strong {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.visit-campus-actions {
+  align-items: center;
+}
+
+.visit-campus-map-wrap {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.visit-campus-map {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 520 / 580;
+  margin: 0;
+}
+
+.visit-campus-map-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.visit-campus-marker {
+  position: absolute;
+  left: var(--marker-x);
+  top: var(--marker-y);
+  transform: translate(-11px, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding-inline: 0 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.visit-campus-marker:focus-visible {
+  outline: 2px solid var(--brand-oxblood);
+  outline-offset: 4px;
+}
+
+.visit-campus-marker:hover .visit-campus-label,
+.visit-campus-marker:focus-visible .visit-campus-label {
+  color: var(--accent-bronze);
+}
+
+.visit-campus-pin {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.visit-campus-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--brand-mist);
+  box-shadow: 0 0 0 1px rgba(122, 31, 36, 0.22);
+  transform: scale(1);
+  opacity: 1;
+}
+
+.visit-campus-map.is-visible .visit-campus-halo {
+  animation: campusHaloPulse var(--t-slow) 1 both;
+}
+
+.visit-campus-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--brand-oxblood);
+}
+
+.visit-campus-label {
+  background-color: rgba(252, 251, 249, 0.9);
+  padding-inline: 2px;
+  padding-block: 1px 3px;
+}
+
+@keyframes campusHaloPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  55% {
+    transform: scale(1.95);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Solid alabaster header & spacing for dedicated public subpages */
+.subpage .site-header {
+  background-color: var(--bg-alabaster);
+  border-bottom-color: var(--rule);
+}
+
+.subpage .site-header::before,
+.subpage .site-header::after {
+  content: none;
+}
+
+.subpage-main {
+  padding-top: var(--nav-h);
 }
 
 /* ==========================================================================
@@ -2183,6 +2316,9 @@ input, select, textarea {
     opacity: 1;
     transform: none;
   }
+  .visit-campus-map.is-visible .visit-campus-halo {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
@@ -2406,6 +2542,12 @@ input, select, textarea {
   .modal-head,
   .modal-body {
     padding-inline: 1.25rem;
+  }
+
+  .visit-campus-marker {
+    flex-direction: row-reverse;
+    transform: translate(calc(-100% + 11px), -50%);
+    padding-inline: 4px 0;
   }
 }
 

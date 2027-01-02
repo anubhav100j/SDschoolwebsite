@@ -14,6 +14,27 @@
     "phone": "+91 62397 45592",
     "email": "sdcity_school@hotmail.com",
     "address": "Chintpurni Road, Adamwal, Distt. Hoshiarpur, Punjab – 146001",
+    "location": {
+      "label": "Adamwal, Hoshiarpur",
+      "streetAddress": "Chintpurni Road, Adamwal",
+      "city": "Hoshiarpur",
+      "state": "Punjab",
+      "postalCode": "146001",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=S.D.%20City%20Public%20School%2C%20Chintpurni%20Road%2C%20Adamwal%2C%20Hoshiarpur%2C%20Punjab%20146001",
+      "coordinates": {
+        "lat": 31.56062,
+        "lon": 75.934467,
+        "source": "https://sdcpschool.in/contact-us.html (embedded Google Maps pin for Adamwal, Hoshiarpur, Punjab 146001)",
+        "entranceVerified": false,
+        "note": "Exact public visitor entrance gate pin is pending school confirmation; Get directions uses the full published school address."
+      },
+      "mapBoundary": {
+        "region": "Punjab, India (IN-PB)",
+        "source": "Natural Earth 10m Admin 1 – States, Provinces (IND-3249)",
+        "license": "Public Domain (CC0)",
+        "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+      }
+    },
     "admissionSession": "2027–28",
     "admissionsOpen": true,
     "principalName": "Ms. Anita Saini",

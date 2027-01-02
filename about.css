@@ -161,6 +161,10 @@
   mix-blend-mode: multiply;
 }
 
+.history-leadership {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
 .history-reading {
   display: grid;
   grid-template-columns: minmax(9.5rem, 0.25fr) minmax(0, 1fr);

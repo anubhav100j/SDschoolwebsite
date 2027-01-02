@@ -6,6 +6,24 @@
 (() => {
   'use strict';
 
+  /* Legacy homepage fragment forwarding for sections moved to dedicated pages */
+  const LEGACY_HASH_ROUTES = {
+    '#campus': 'campus.html',
+    '#updates': 'notices.html',
+    '#leadership': 'about.html#leadership'
+  };
+  const isHomePage = Boolean(document.getElementById('visit-campus'));
+  function redirectLegacyHash() {
+    if (!isHomePage) return;
+    const dest = LEGACY_HASH_ROUTES[window.location.hash];
+    if (dest) {
+      window.location.replace(dest);
+    }
+  }
+  redirectLegacyHash();
+  window.addEventListener('hashchange', redirectLegacyHash);
+  if (isHomePage && LEGACY_HASH_ROUTES[window.location.hash]) return;
+
   /* -----------------------------------------------------------------------
      0. Intro Preloader — Centered School Entrance Drafting Animation
         0.00–0.75s  Ruler settles; pencil draws top edge of sign
@@ -234,7 +252,7 @@
     : null;
   const progressBar = document.getElementById('scrollProgress');
   const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link'));
-  const sectionIds = ['campus', 'updates', 'admissions'];
+  const sectionIds = ['admissions', 'visit-campus'];
   const sections = sectionIds
     .map(id => document.getElementById(id))
     .filter(Boolean);
@@ -337,24 +355,26 @@
 
     scheduleOpeningMotion();
 
-    // Active section highlight
-    let currentId = 'top';
-    for (const sec of sections) {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= 160) {
-        currentId = sec.id;
+    // Active section highlight (homepage only so subpage active states persist)
+    if (sections.length) {
+      let currentId = 'top';
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 160) {
+          currentId = sec.id;
+        }
       }
-    }
 
-    navLinks.forEach(link => {
-      const single = link.dataset.navSection;
-      const group = link.dataset.navSections ? link.dataset.navSections.split(' ') : null;
-      if (single) {
-        link.classList.toggle('is-active', single === currentId);
-      } else if (group) {
-        link.classList.toggle('is-active', group.includes(currentId));
-      }
-    });
+      navLinks.forEach(link => {
+        const single = link.dataset.navSection;
+        const group = link.dataset.navSections ? link.dataset.navSections.split(' ') : null;
+        if (single) {
+          link.classList.toggle('is-active', single === currentId);
+        } else if (group) {
+          link.classList.toggle('is-active', group.includes(currentId));
+        }
+      });
+    }
   }
 
   const onMotionPrefChange = () => scheduleOpeningMotion();
@@ -628,7 +648,7 @@
   /* -----------------------------------------------------------------------
      2. IntersectionObserver Reveal Animations
      ----------------------------------------------------------------------- */
-  const revealEls = document.querySelectorAll('.reveal');
+  const revealEls = document.querySelectorAll('.reveal, .visit-campus-map');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       entries => {
@@ -1044,9 +1064,7 @@
     });
   });
 
-  ['openFeeModalBtn', 'openFeeModalBtn2'].forEach(id => {
-    document.getElementById(id)?.addEventListener('click', () => openModal(feeModal));
-  });
+  document.getElementById('openFeeModalBtn2')?.addEventListener('click', () => openModal(feeModal));
 
   document.querySelectorAll('[data-modal-trigger]').forEach(btn => {
     btn.addEventListener('click', () => {
